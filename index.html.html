@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitrina de proyectos · Tecsuria</title>
+<style>
+:root{--bg:#f4f6fa;--fg:#14213d;--mut:#55627f;--card:#fff;--bd:#d9e0ec;--br:#1f4078;--ac:#d96a05;--chip:#e6edf8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1524;--fg:#e8edf7;--mut:#9aa8c4;--card:#162036;--bd:#27344f;--br:#7fb0ff;--ac:#ffa04d;--chip:#1f2c47}}
+:root[data-theme="dark"]{--bg:#0e1524;--fg:#e8edf7;--mut:#9aa8c4;--card:#162036;--bd:#27344f;--br:#7fb0ff;--ac:#ffa04d;--chip:#1f2c47}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 18px 40px}
+a{color:var(--br)}
+.hero{border-radius:20px;padding:36px 28px;color:#fff;background:linear-gradient(135deg,#1f4078,#2c6aa8 60%,#2fa38a);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero small{letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:8px 0 12px}
+.hero p{max-width:560px;margin:0;opacity:.95}
+h2{font-size:20px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--br)}
+.card .em{font-size:34px}
+.card h3{margin:8px 0 4px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--chip);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--br)}
+.go{color:var(--ac);font-weight:600;font-size:14px}
+.back{display:inline-block;margin-bottom:12px;text-decoration:none;font-weight:600}
+#stage{position:relative;aspect-ratio:16/10;width:100%;max-height:520px;border-radius:18px;border:1px solid var(--bd);overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a3f66,#0f1a2f);touch-action:pan-y;cursor:grab}
+#stage canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;left:12px;bottom:10px;color:#cfe0ff;font-size:12px;opacity:.85;pointer-events:none}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+#pl{position:absolute;right:12px;bottom:10px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:20px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box p{margin:0;color:var(--mut);font-size:15px}
+.chips span{display:inline-block;background:var(--chip);color:var(--br);border-radius:99px;padding:3px 11px;margin:3px 4px 0 0;font-size:13px;font-weight:600}
+.lk{display:flex;gap:8px;margin-top:6px}
+.lk input{flex:1;min-width:0;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:13px ui-monospace,Menlo,Consolas,monospace}
+h1.t{font-size:clamp(24px,5vw,34px);margin:2px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+footer{margin-top:34px;color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav a,nav .off{padding:6px 12px;border-radius:99px;font-weight:600;font-size:14px;text-decoration:none;color:var(--fg)}
+nav a.on{background:var(--br);color:var(--bg)}
+nav .off{color:var(--mut);opacity:.65}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:10px;padding:9px 10px;font:inherit}
+input[type=color]{padding:2px;height:40px}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bd3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card button{margin-top:6px}
+.tabs,.cp{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.cp{gap:6px;margin:8px 0}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--br);color:var(--bg);border-color:var(--br)}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--br);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin:0}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}
+.pad .btn,.bd .btn{min-height:44px;margin:0}.pad .ctr{align-self:center;text-align:center;color:var(--mut);font-size:12px}
+.sw{display:flex;gap:8px;margin:8px 0}.swb{width:30px;height:30px;border-radius:50%;border:2px solid var(--bd);padding:0;cursor:pointer}
+input.ck{width:auto;margin-right:8px}input[type=range]{padding:0}.btn.red{background:#c0392b}#pa{position:absolute;right:120px;bottom:10px}
+.sw{width:100%}#xsl{container-type:inline-size;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--bd);cursor:pointer}
+.sl{height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;gap:2cqw;background:var(--card);color:var(--fg)}
+.sl h2{font-size:4.4cqw;margin:0;color:var(--br)}.sl p{font-size:2.6cqw;margin:0;line-height:1.4}.sl h1{font-size:6.2cqw;margin:0;line-height:1.1}.sl small{font-size:1.8cqw;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sl.cv,.sl.en{background:linear-gradient(135deg,#1f4078,#2c6aa8 60%,#2fa38a);color:#fff}.sl.cv h2,.sl.en h2{color:#fff}
+.sl .ch span{display:inline-block;background:var(--chip);color:var(--br);border-radius:99px;padding:.6cqw 2cqw;margin:.6cqw;font-size:2.4cqw;font-weight:600}
+.sl .im{display:flex;gap:2cqw}.sl .im img{width:48%;border-radius:1.2cqw}.sl ul{margin:0;padding-left:3cqw;font-size:2.6cqw;line-height:1.6}
+.sw.dk .sl:not(.cv):not(.en){background:#0e1524;color:#e8edf7}.sw.dk .sl h2{color:#7fb0ff}
+.sw:fullscreen{display:flex;align-items:center;justify-content:center;background:#000}.sw:fullscreen #xsl{width:min(100vw,calc(100vh*16/9));border-radius:0;border:0}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:640px){.g6{grid-template-columns:repeat(2,1fr)}}
+.slot{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;border:2px dashed var(--bd);border-radius:16px;background:var(--card);color:var(--fg);font:inherit;text-align:center;padding:12px;cursor:pointer;text-decoration:none}
+.slot.on{border-style:solid;border-color:var(--br)}.slot:hover{border-color:var(--ac)}.slot .n{font-weight:700;color:var(--mut);font-size:13px}div.slot{cursor:default}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov .pk{background:var(--card);color:var(--fg);border-radius:16px;max-width:480px;width:100%;max-height:80vh;overflow:auto;padding:16px}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const T = window.THREE, V = (x,y,z) => new T.Vector3(x,y,z);
+const mt = (c,o) => new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.15},o));
+const add = (p,m,x=0,y=0,z=0) => { m.position.set(x,y,z); p.add(m); return m; };
+const bx = (w,h,d,c,o) => new T.Mesh(new T.BoxGeometry(w,h,d), mt(c,o));
+const cy = (r,h,c,o) => new T.Mesh(new T.CylinderGeometry(r,r,h,24), mt(c,o));
+const sp = (r,c,o) => new T.Mesh(new T.SphereGeometry(r,20,14), mt(c,o));
+const gl = c => ({emissive:c,emissiveIntensity:.9});
+function link(p,a,b,c){ const d=b.clone().sub(a), m=cy(.04,d.length(),c,gl(c)); m.position.copy(a.clone().add(b).multiplyScalar(.5)); m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize()); p.add(m); }
+
+// ---------- Modelos 3D originales (uso libre) ----------
+function mkRed(g){
+  const c=V(0,1,0), ps=[]; add(g,sp(.35,0xffffff,gl(0x8cd7ff)),0,1,0);
+  [[-2.2,-1.2,1.5,0x3d6fb5],[2.3,-1,1.1,0xff8c28],[0,2.3,1.8,0x2fa38a]].forEach(([x,z,h,col],i)=>{
+    add(g,bx(1.3,h,1.3,col),x,h/2+.1,z); const t=V(x,h+.4,z); add(g,bx(.4,.25,.4,0xffffff,gl(0xffffff)),t.x,t.y,t.z);
+    link(g,c,t,0x8cd7ff); ps.push({a:c,b:t,o:i/3,m:add(g,sp(.1,0xffd24d,gl(0xffd24d)))}); });
+  return t => ps.forEach(p => p.m.position.lerpVectors(p.a,p.b,(t*.45+p.o)%1));
+}
+function mkAire(g){
+  add(g,bx(2,2.4,1.2,0xe8edf5),0,1.5,0); add(g,bx(1.5,.8,.06,0x07281a,gl(0x2fe68c)),0,1.9,.62);
+  for(let i=0;i<4;i++) add(g,bx(1.3,.05,.06,0x8794b0),0,1.25-i*.14,.62);
+  add(g,cy(.07,.9,0x8794b0),.7,3.4,0); add(g,cy(.25,.3,0x3d6fb5),-.5,2.85,0);
+  const pt=[...Array(30)].map((_,i)=>({m:add(g,sp(.05,0x8cd7ff,gl(0x8cd7ff))),a:Math.random()*6,s:.3+Math.random()*.5,r:1.6+Math.random()*1.2}));
+  return t => pt.forEach(p => p.m.position.set(Math.cos(p.a+t*p.s)*p.r, .4+((t*.25*p.s+p.a)%1)*3.4, Math.sin(p.a+t*p.s)*p.r*.8));
+}
+function mkBrazo(g){
+  add(g,cy(1,.4,0x3b4a66),0,.4,0); const j1=add(g,new T.Group(),0,.6,0); add(j1,cy(.5,.5,0xff8c28),0,.25,0);
+  const a1=add(j1,new T.Group(),0,.5,0); add(a1,bx(.4,2,.4,0xe8edf5),0,1,0);
+  const a2=add(a1,new T.Group(),0,2,0); add(a2,sp(.3,0xff8c28)); add(a2,bx(.35,1.7,.35,0xe8edf5),0,.85,0);
+  const a3=add(a2,new T.Group(),0,1.7,0); add(a3,cy(.22,.5,0x3d6fb5),0,.25,0);
+  const f1=add(a3,bx(.1,.5,.12,0x3b4a66),-.18,.75,0), f2=add(a3,bx(.1,.5,.12,0x3b4a66),.18,.75,0);
+  return t => { j1.rotation.y=Math.sin(t*.8)*1.2; a1.rotation.z=Math.sin(t*.9)*.5; a2.rotation.z=Math.sin(t*1.3+1)*.8; a3.rotation.y=t; const o=.13+Math.sin(t*3)*.07; f1.position.x=-o; f2.position.x=o; };
+}
+function mkCnc(g){
+  add(g,bx(4.4,.4,3,0x3b4a66),0,.4,0); add(g,bx(3.4,.12,2,0xd9b382),0,.66,0);
+  const gt=add(g,new T.Group(),0,.6,0); add(gt,bx(.3,.3,3.2,0xe8edf5),0,1.3,0);
+  [-1.5,1.5].forEach(z=>add(gt,bx(.3,1.3,.3,0xe8edf5),0,.65,z));
+  const cr=add(gt,new T.Group(),0,1.3,0); add(cr,bx(.5,.5,.5,0xff8c28),0,0,0); add(cr,cy(.12,.7,0x3d6fb5),0,-.55,0); add(cr,sp(.1,0xffd24d,gl(0xffd24d)),0,-.95,0);
+  const w=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(4.7,2.2,3.5)),new T.LineBasicMaterial({color:0x8cd7ff})); add(g,w,0,1.4,0);
+  const bars=[0,1,2].map(i=>add(g,bx(.3,1,.1,0x8cd7ff,gl(0x8cd7ff)),-.5+i*.5,3.2,0));
+  return t => { gt.position.x=Math.sin(t)*1.4; cr.position.z=Math.sin(t*1.7)*1.1; bars.forEach((b,i)=>{b.scale.y=.4+Math.abs(Math.sin(t*1.2+i*1.3))*1.4;}); };
+}
+function mkSoft(g){
+  add(g,cy(.9,.5,0x3b4a66),0,.45,0); const h=add(g,sp(.8,0xff8c28),0,1,0); h.scale.y=.6;
+  const ts=[...Array(6)].map((_,i)=>({a:i/6*Math.PI*2,r:[...Array(9)].map((_,k)=>add(g,sp(.27-k*.02,k%2?0xffa04d:0xff8c28)))}));
+  return t => ts.forEach((q,i)=>q.r.forEach((s,k)=>{ const a=q.a+Math.sin(t*1.2+i)*.07*k, r=.7+k*.3; s.position.set(Math.cos(a)*r, 1.05+k*.28+Math.sin(t*2.2-k*.5+i)*.1*k*.5, Math.sin(a)*r); }));
+}
+function mkVr(g){
+  add(g,bx(5,.12,4,0xc7d0e0),0,.3,0); add(g,bx(5,2.4,.15,0xe8edf5),0,1.5,-2); add(g,bx(.15,2.4,4,0xdfe5f0),-2.5,1.5,0);
+  [-1.2,1.3].forEach(x=>add(g,bx(1.5,.9,.7,0x8a6a45),x,.81,-1.4));
+  add(g,bx(.7,1.8,.7,0x1c2438),-2.0,1.26,.4); [0,1,2].forEach(i=>add(g,bx(.08,.08,.04,0x2fe68c,gl(0x2fe68c)),-2.0+.2,1.7-i*.3,.76));
+  const h=add(g,new T.Group(),0,2.6,.6); add(h,bx(1.2,.6,.7,0x1c2438)); [-.3,.3].forEach(x=>{const l=add(h,cy(.17,.1,0x8cd7ff,gl(0x8cd7ff)),x,0,.38); l.rotation.x=Math.PI/2;});
+  const s=add(h,new T.Mesh(new T.TorusGeometry(.68,.07,10,24),mt(0x3d6fb5)),0,0,-.1); s.rotation.x=Math.PI/2;
+  const ring=add(g,new T.Mesh(new T.TorusGeometry(.9,.04,8,48),mt(0x8cd7ff,gl(0x8cd7ff))),0,2.6,.6); ring.rotation.x=Math.PI/2;
+  return t => { h.position.y=2.6+Math.sin(t*1.4)*.12; h.rotation.y=Math.sin(t*.6)*.4; ring.position.y=h.position.y-.7; ring.rotation.z=t; };
+}
+
+// ---------- Datos de los proyectos (edítalos aquí) ----------
+const P = [
+ {id:"red-campus",em:"🌐",tag:"Redes",t:"Red de campus con tres edificios",mk:mkRed,
+  d:"Una red jerárquica que conecta tres edificios mediante switches de acceso y un router central. Cada área tiene su propia VLAN para ordenar el tráfico y mejorar la seguridad.",
+  how:"Los switches agrupan los equipos de cada edificio; el router central enruta entre las redes y da acceso a internet. Las pruebas de conectividad confirman que cada área llega a donde debe y no más.",
+  tech:["VLAN","OSPF","DHCP","NAT","Subredes"],
+  ref:["Proyecto abierto de referencia: Campus Network (GitHub)","https://github.com/monish0709/Campus-Network","revisa su licencia antes de copiar archivos"]},
+ {id:"aire-iot",em:"🌫️",tag:"IoT",t:"Monitor IoT de calidad del aire",mk:mkAire,
+  d:"Un dispositivo pequeño que mide la calidad del aire en un salón o laboratorio y avisa cuando conviene ventilar.",
+  how:"Sensores miden CO₂, partículas, temperatura y humedad. Una placa con Wi‑Fi envía los datos a la nube, donde un tablero muestra los valores y dispara alertas al superar un umbral.",
+  tech:["ESP32","Sensores","MQTT","Tablero web","Alertas"],
+  ref:["Proyecto abierto de referencia: Make Your Air Safer (Hackster)","https://www.hackster.io/team-matlab-iot/make-your-air-safer-alerting-indoor-iot-air-quality-monitor-5eb90d","licencia MIT"]},
+ {id:"brazo-robotico",em:"🦾",tag:"Robótica",t:"Brazo robótico de 6 ejes impreso en 3D",mk:mkBrazo,
+  d:"Un brazo articulado cuyas piezas se fabrican en impresora 3D, pensado para aprender robótica sin gastar en equipo industrial.",
+  how:"Motores paso a paso mueven cada articulación; un programa calcula los ángulos para llevar la pinza a un punto. Se puede repetir una secuencia, como tomar y soltar una pieza.",
+  tech:["Impresión 3D","Motores paso a paso","Cinemática","Arduino"],
+  ref:["Proyecto abierto de referencia: Faze4 (Printables)","https://www.printables.com/model/611889-faze4-robotic-arm","código abierto; revisa su licencia"]},
+ {id:"gemelo-cnc",em:"🛠️",tag:"Gemelo digital",t:"Gemelo digital de una CNC",mk:mkCnc,
+  d:"Una copia virtual de una fresadora CNC que se mueve igual que la real. Permite probar un corte en pantalla antes de gastar material.",
+  how:"Los datos de posición del cabezal alimentan el modelo virtual en tiempo real. Si algo va a chocar o salir mal, se detecta en el gemelo, no en la máquina.",
+  tech:["Modelo 3D","Datos en tiempo real","Simulación","G-code"],
+  ref:["Proyecto abierto de referencia: Cindymill (Sketchfab)","https://sketchfab.com/3d-models/cindymill-portal-d2e3b3668b2749d180636d9908998908","licencia CC Atribución"]},
+ {id:"robot-blando",em:"🐙",tag:"Fabricación digital",t:"Robot blando controlado por guante",mk:mkSoft,
+  d:"Un manipulador de tentáculos flexibles que imita el movimiento de la mano de quien usa un guante con sensores.",
+  how:"El guante detecta cuánto se dobla cada dedo y envía la señal por Bluetooth. El robot flexiona cada tentáculo en consecuencia, ideal para agarrar objetos delicados.",
+  tech:["Sensores flex","Bluetooth BLE","PCB","Impresión 3D"],
+  ref:["Proyecto abierto de referencia: Octopus Gripper (Fab Academy)","https://fabacademy.org/2026/labs/ulima/students/andre-mamani/Week18.html","licencia CC BY-NC-SA"]},
+ {id:"lab-vr",em:"🥽",tag:"Realidad virtual",t:"Recorrido VR de un laboratorio",mk:mkVr,
+  d:"Una versión virtual de un laboratorio para practicar el recorrido y el uso de equipos antes de entrar al real.",
+  how:"El laboratorio se modela en 3D y se publica en la web con WebXR. Quien tenga un visor entra en VR; quien no, lo recorre desde el navegador.",
+  tech:["WebXR","Three.js","Modelado 3D","Audio espacial"],
+  ref:["Proyecto abierto de referencia: LabVerse (GitHub)","https://github.com/shrxyyya/LabVerse","revisa su licencia antes de copiar archivos"]}
+];
+
+// ---------- Páginas ----------
+const app = document.getElementById("app"), base = () => location.href.split("#")[0];
+const linkBox = (id, label) => `<div class="box"><h3>${label}</h3><div class="lk"><input readonly value="${base()}${id?"#"+id:""}" onclick="this.select()"><button class="btn" onclick="cp(this)">Copiar</button></div></div>`;
+window.cp = b => { const i=b.previousElementSibling; i.select(); try{ navigator.clipboard.writeText(i.value); b.textContent="¡Copiado!"; }catch(e){ document.execCommand&&document.execCommand("copy"); b.textContent="Listo"; } setTimeout(()=>b.textContent="Copiar",1600); };
+let R, raf, sc, cam, piv, tick, auto = true, drag = null;
+
+function stop(){ cancelAnimationFrame(raf); raf = 0; if (R) { R.dispose(); R = null; } SHEET = null; STK = null; TR = null; HEAD = null; SIMON = false; }
+function home(){
+  stop();
+  app.innerHTML = `<section class="hero"><small>Centro de Innovación Tecsuria</small><h1>Vitrina de proyectos</h1><p>Te damos la bienvenida. Elige un proyecto, míralo girar en 3D a 360° y descubre cómo funciona.</p></section>
+  <h2>Proyectos</h2><div class="grid">${P.map(p=>`<a class="card" href="#${p.id}"><div class="em">${p.em}</div><h3>${p.t}</h3><p>${p.d}</p><span class="tag">${p.tag}</span> <span class="go">Ver proyecto →</span></a>`).join("")}</div>
+  <p><a class="btn" style="text-decoration:none;display:inline-block;margin-top:14px" href="#registrar">Registrar mi proyecto</a></p><h2>Enlace de esta página</h2>${linkBox("", "Pega este enlace en la pizarra")}
+  <footer>Proyectos de ejemplo. Los modelos 3D y los textos de este sitio son originales y de uso libre (sin derechos de autor). Cada proyecto enlaza a un proyecto abierto real como referencia.</footer>`;
+}
+function detail(p){
+  app.innerHTML = `<a class="back" href="#inicio">← Todos los proyectos</a><h1 class="t">${p.t}</h1><p class="sub"><span class="tag">${p.tag}</span> ${p.own?"Registrado por "+p.own:"Proyecto de ejemplo"}</p>
+  <div id="stage"><div class="hint">Arrastra para girar</div><button class="btn" id="pl">⏸ Pausar</button></div>
+  <div class="cols"><div><div class="box"><h3>Qué es</h3><p>${p.d}</p></div><div class="box"><h3>Cómo funciona</h3><p>${p.how}</p></div>
+  <div class="box"><h3>Tecnologías</h3><div class="chips">${p.tech.map(x=>`<span>${x}</span>`).join("")}</div></div></div>
+  <div>${linkBox(p.id, "Enlace de este proyecto")}<div class="box"><h3>${p.own?"Más información":"Referencia abierta"}</h3><p><a href="${p.ref[1]}" target="_blank" rel="noopener">${p.ref[0]}</a><br><small>${p.ref[2]}</small></p></div></div></div>`;
+  scene(p);
+}
+function scene(p){
+  stop(); const st = document.getElementById("stage");
+  if (!T) { st.insertAdjacentHTML("beforeend", "<p style='color:#fff;padding:20px'>No se pudo cargar el visor 3D.</p>"); return; }
+  try { R = new T.WebGLRenderer({antialias:true,alpha:true}); } catch(e) { st.insertAdjacentHTML("beforeend", "<p style='color:#fff;padding:20px'>Tu navegador no permite gráficos 3D.</p>"); return; }
+  R.outputEncoding = T.sRGBEncoding; R.setPixelRatio(Math.min(devicePixelRatio,2)); st.prepend(R.domElement);
+  sc = new T.Scene(); cam = new T.PerspectiveCamera(40,1,.1,100); cam.position.set(0,4.6,10.5); cam.lookAt(0,1.5,0);
+  sc.add(new T.HemisphereLight(0xffffff,0x445577,.95)); const dl = new T.DirectionalLight(0xffffff,.9); dl.position.set(4,8,5); sc.add(dl);
+  piv = new T.Group(); sc.add(piv); add(piv,cy(3.6,.2,0x27344f),0,.1,0); const rg = add(piv,new T.Mesh(new T.TorusGeometry(3.6,.05,8,72),mt(0x8cd7ff,gl(0x8cd7ff))),0,.2,0); rg.rotation.x = Math.PI/2;
+  const m = new T.Group(); piv.add(m); MG = m; tick = p.mk(m);
+  const fit = () => { const w = st.clientWidth, h = st.clientHeight; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+  fit(); window.onresize = fit; auto = true;
+  const pl = document.getElementById("pl"); pl.onclick = e => { e.stopPropagation(); auto = !auto; pl.textContent = auto ? "⏸ Pausar" : "▶ Girar"; };
+  st.onpointerdown = e => { drag = e.clientX; st.setPointerCapture(e.pointerId); st.style.cursor = "grabbing"; };
+  st.onpointermove = e => { if (drag !== null) { piv.rotation.y += (e.clientX - drag) * .01; drag = e.clientX; } };
+  st.onpointerup = st.onpointercancel = () => { drag = null; st.style.cursor = "grab"; };
+  let last = performance.now(), t = 0;
+  (function loop(n){ raf = requestAnimationFrame(loop); const dt = Math.min((n-last)/1000,.1); last = n; t += dt; if (auto && drag === null) piv.rotation.y += dt*.6; tick(t); R.render(sc,cam); })(last);
+}
+// ---------- Registro, prototipado y galería (datos compartidos) ----------
+// ▼▼ PEGA AQUÍ la configuración de tu app web de Firebase (Configuración del proyecto → Tus apps → Configuración del SDK). Si dejas apiKey vacío, la página guarda solo en cada navegador.
+const FB = {apiKey:"", authDomain:"", projectId:"", storageBucket:"", messagingSenderId:"", appId:""};
+function fbDB(){ firebase.initializeApp(FB); const f = firebase.firestore();
+  return {collection: c => ({doc: id => ({set: o => f.collection(c).doc(id).set(o)}), onSnapshot: (ok, err) => f.collection(c).onSnapshot(sn => ok({docs: sn.docs.map(d => ({id:d.id, data:() => d.data()}))}), err || (() => {}))})}; }
+const LINKS = {exposicion:"", escenario:""};  // pega aquí los enlaces de las otras páginas (https://...)
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SH = {box:()=>new T.BoxGeometry(1,1,1), cyl:()=>new T.CylinderGeometry(.5,.5,1,28), sph:()=>new T.SphereGeometry(.5,24,16), cone:()=>new T.ConeGeometry(.5,1,28), hex:()=>new T.CylinderGeometry(.5,.5,1,6), pir:()=>new T.ConeGeometry(.71,1,4).rotateY(Math.PI/4)};
+const AN = [["","Sin animación"],["giro","Girar"],["flota","Flotar"],["pulso","Pulsar"],["orbita","Orbitar"],["balanceo","Balancear"],["parpadeo","Parpadear"]];
+const NM = {box:"Cubo",cyl:"Cilindro",sph:"Esfera",cone:"Cono",hex:"Hexágono",pir:"Pirámide"};
+const FIN = {mate:["Mate",{roughness:.65,metalness:.05}],metal:["Metal",{roughness:.3,metalness:.9}],brillo:["Brillante",{roughness:.12,metalness:.1}],luz:["Luminoso",{roughness:.5,metalness:0}],vidrio:["Transparente",{roughness:.1,metalness:0,transparent:true,opacity:.45}]};
+const num = (v,a,b,d) => { v = +v; return isFinite(v) ? Math.min(b,Math.max(a,v)) : d; };
+const clean = q => { q = q||{}; return {n:String(q.n||"").slice(0,20), s:SH[q.s]?q.s:"box", c:/^#[0-9a-f]{6}$/i.test(q.c)?q.c:"#888888", f:FIN[q.f]?q.f:"mate", r:num(q.r,0,360,0), a:AN.some(o => o[0]===q.a)?q.a:"",
+  p:[num(q.p&&q.p[0],-6,6,0),num(q.p&&q.p[1],-1,10,0),num(q.p&&q.p[2],-6,6,0)], k:[0,1,2].map(i=>num(q.k&&q.k[i],.1,8,1))}; };
+function pmat(q){ if (TOOL==="cnc" && document.getElementById("ed")) return new T.MeshBasicMaterial({color:0xff5a3c,transparent:true,opacity:.28,depthTest:false,depthWrite:false}); const o = Object.assign({color:q.c, clippingPlanes:[CP]}, FIN[q.f][1]); if (q.f==="luz") { o.emissive = q.c; o.emissiveIntensity = .8; } return new T.MeshStandardMaterial(o); }
+function draw(g, parts){ while (g.children.length) g.remove(g.children[0]); (parts||[]).slice(0,200).map(clean).forEach((q,i) => { const m = SHG[q.s] ? SHG[q.s](q) : new T.Mesh(SH[q.s](), pmat(q)); m.traverse(o => { o.userData.i = i; }); m.renderOrder = 1; m.scale.set(...q.k); m.position.set(...q.p); m.rotation.y = q.r*Math.PI/180; g.add(m); }); }
+let MG, DB = null, canW = false, MODELS = [], PROJS = [], pend = "", cur = [];
+let TOOL = "imp", CF = {m:0,o:0,s:20}, SEL = null, BED, HL, ST = .5, SNAP = true, HIST = [], LOCAL = false;
+const byNew = (a,b) => (b.created||0) - (a.created||0), msg = (id,t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+async function put(col, o){ const id = Date.now().toString(36) + Math.random().toString(36).slice(2,6); await DB.collection(col).doc(id).set(Object.assign({}, o, {created:Date.now()})); return id; }
+const tri = (id, v) => [0,1,2].map(i => `<input id="${id}${i}" type="number" step=".1" value="${v[i]}">`).join("");
+function parts(){ msg("pts", cur.length + " pieza(s)"); }
+
+function fill(){
+  xfill(); pfDraw(); slotRefresh();
+  const g = document.getElementById("gal");
+  if (g) {
+    g.innerHTML = !DB ? "<p class='sub'>Entra con tu cuenta para ver la galería.</p>" : MODELS.length ? MODELS.map(m => `<div class="card"><h3>${esc(m.name)}</h3><p>${esc((TL[m.tool]||{}).n||m.tool)} · ${esc(m.author)}</p><button class="btn" data-m="${esc(m.id)}">Abrir en 360°</button></div>`).join("") : "<p class='sub'>Aún no hay prototipos guardados.</p>";
+    g.querySelectorAll("button").forEach(b => b.onclick = () => { const m = MODELS.find(x => x.id === b.dataset.m); if (m) openM(m); });
+  }
+  const l = document.getElementById("plist");
+  if (l) l.innerHTML = !DB ? "<p class='sub'>Entra con tu cuenta (con acceso de colaborador) para ver y registrar proyectos.</p>" : PROJS.length ? PROJS.map(p => `<a class="card" href="#p-${esc(p.id)}"><h3>${esc(p.title)}</h3><p>${esc((p.desc||"").slice(0,120))}</p><span class="tag">${esc(p.cat)}</span> <span class="go">Ver →</span></a>`).join("") : "<p class='sub'>Aún no hay proyectos registrados. ¡Registra el primero!</p>";
+  const s = document.getElementById("msel");
+  if (s) { const v = s.value; s.innerHTML = '<option value="">Sin modelo (créalo en Prototipado)</option>' + MODELS.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join(""); s.value = v; }
+  if (pend && PROJS.some(p => p.id === pend)) route();
+}
+function localDB(){ const L = {}, rd = c => { try { return JSON.parse(localStorage.getItem("tz_"+c)) || {}; } catch(e) { return {}; } };
+  return {collection: c => ({doc: id => ({set: async o => { const d = rd(c); d[id] = o; localStorage.setItem("tz_"+c, JSON.stringify(d)); (L[c]||[]).forEach(f => f()); }}),
+    onSnapshot: ok => { const f = () => ok({docs:Object.entries(rd(c)).map(([id,v]) => ({id, data:() => v}))}); (L[c] = L[c]||[]).push(f); f(); }})}; }
+(async () => { await 0; if (FB.apiKey && window.firebase) { try { DB = fbDB(); canW = true; AUTH = firebase.auth(); AUTH.onAuthStateChanged(u => { ADMIN = !!u; pfAdm(); pfDraw(); }); } catch (e) { DB = null; } } else try {
+  const u = await window.claude.use("user"); DB = await window.claude.use("db");
+  canW = !!DB && (u ? (await u.can("data.write")) !== false : true);
+} catch (e) { DB = null; }
+if (!DB || !canW) { DB = localDB(); canW = true; LOCAL = true; ADMIN = true; }
+DB.collection("models").onSnapshot(s => { MODELS = s.docs.map(d => Object.assign({id:d.id}, d.data())).sort(byNew); fill(); }, () => {});
+DB.collection("projects").onSnapshot(s => { PROJS = s.docs.map(d => Object.assign({id:d.id}, d.data())).sort(byNew); fill(); }, () => {});
+DB.collection("slots").onSnapshot(sn => { SLOTS = {}; sn.docs.forEach(d => { SLOTS[d.id] = d.data(); }); LOADED = true; fill(); }, () => {});
+fill(); })();
+
+function menu(h){
+  const a = (id,t) => `<a href="#${id}"${h===id?' class="on"':""}>${t}</a>`, x = (u,t) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : `<span class="off">${t} (próximamente)</span>`;
+  document.getElementById("nav").innerHTML = a("inicio","Inicio") + a("proyectos","Proyectos creados") + a("registrar","Registrar proyecto") + a("prototipado","Prototipado") + a("portafolio","Portafolio") + a("exposicion","Exposición") + x(LINKS.escenario,"Escenario de eventos");
+}
+function projs(){ stop(); app.innerHTML = '<h1 class="t">Proyectos creados</h1><p class="sub">Proyectos registrados'+(LOCAL?" en este navegador.":" por la comunidad.")+'</p><div class="grid" id="plist"></div><p><a class="btn" style="text-decoration:none;display:inline-block;margin-top:16px" href="#registrar">Registrar proyecto</a></p>'; fill(); }
+function projPage(id){
+  const r = PROJS.find(x => x.id === id);
+  if (!r) { stop(); pend = id; app.innerHTML = "<a class='back' href='#proyectos'>← Proyectos creados</a><p class='sub'>Cargando proyecto… Si no aparece, inicia sesión con una cuenta con acceso.</p>"; return; }
+  const m = MODELS.find(x => x.id === r.model), ok = /^https:\/\//.test(r.link||"");
+  detail({id:"p-"+id, t:esc(r.title), tag:esc(r.cat), own:esc(r.author), d:esc(r.desc), how:"Proyecto registrado en la vitrina por "+esc(r.author)+".",
+    tech:String(r.tech||"").split(",").map(s => esc(s.trim())).filter(Boolean).slice(0,10), ref:[ok?"Abrir enlace del proyecto":"Sin enlace externo", ok?esc(r.link):"#proyectos", ""],
+    mk: g => { if (m) { draw(g, m.parts); const cp = m.parts.map(clean); return t => anim(g, cp, t, true); } add(g, bx(1.6,1.6,1.6,0x3d6fb5), 0, 1.1, 0); return () => {}; }});
+}
+function reg(){
+  stop();
+  app.innerHTML = `<h1 class="t">Registrar proyecto</h1><p class="sub">Completa los datos. Al guardar, tu proyecto aparece en “Proyectos creados”.</p><div class="box">
+  <label>Título del proyecto</label><input id="f-t" maxlength="80"><label>Autor o equipo</label><input id="f-a" maxlength="80">
+  <label>Categoría</label><select id="f-c"><option>Redes</option><option>IoT</option><option>Robótica</option><option>Fabricación digital</option><option>Realidad virtual</option><option>Otro</option></select>
+  <label>Descripción</label><textarea id="f-d" rows="4" maxlength="600"></textarea><label>Tecnologías (separadas por comas)</label><input id="f-x" maxlength="120">
+  <label>Modelo 3D de Prototipado</label><select id="msel"></select><label>Enlace del proyecto (opcional, empieza con https://)</label><input id="f-l" maxlength="300">
+  <p><button class="btn" id="f-s">Registrar proyecto</button> <span id="f-m" class="sub"></span></p></div>`;
+  fill();
+  document.getElementById("f-s").onclick = async () => {
+    const v = id => document.getElementById(id).value.trim(), t = v("f-t"), a = v("f-a"), l = v("f-l");
+    if (!t || !a) return msg("f-m", "Escribe el título y el autor.");
+    if (!DB || !canW) return msg("f-m", "Necesitas iniciar sesión con acceso de colaborador para registrar.");
+    if (l && !/^https:\/\//.test(l)) return msg("f-m", "El enlace debe empezar con https://");
+    try { msg("f-m", "Guardando…"); location.hash = "p-" + await put("projects", {title:t, author:a, cat:v("f-c"), desc:v("f-d"), tech:v("f-x"), model:v("msel"), link:l}); }
+    catch (e) { msg("f-m", "No se pudo guardar. Pide acceso de colaborador al dueño de la página."); }
+  };
+}
+const CP = new T.Plane(V(0,-1,0), 99);
+
+let LD = [], CUTT = [], CUTD = [], ENG = [], TR = null, SHEET = null, LSIG = "", ONLY = null, PAUSED = false, PC = [], TOT = 0, CI = 0, DS = 0, SI = 0, PP = null, STK = null, HM = null, CV = {}, DIRTY = false, MC = {on:false,x:0,z:0,d:0,sp:false,st:.5};
+const GW = 100, GH = 80, THK = [1,.8,.5,.9];
+const eff = () => (CF.s/100)*(50/(CF.v||30))/(THK[CF.m]||1), sigNow = () => JSON.stringify(cur.map(q => [q.s,q.p,q.k,q.r]));
+const simTxt = () => SIMON ? "⏹ Detener" : TOOL==="las" ? "▶ Cortar todo" : TOOL==="cnc" ? "▶ Fresar piezas" : "▶ Simular "+SL[TOOL];
+// --- componentes electrónicos realistas (varias piezas: cuerpo, patas metálicas, marcas)
+const MM = (c,o) => new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1,clippingPlanes:[CP]},o));
+const MB = (g,m,x,y,z) => { const o = new T.Mesh(g,m); o.position.set(x||0,y||0,z||0); return o; };
+const BG = (w,h,d) => new T.BoxGeometry(w,h,d), CG = (r,h,n) => new T.CylinderGeometry(r,r,h,n||20);
+const GOLD = () => MM(0xd4af37,{metalness:.95,roughness:.25}), STEEL = () => MM(0xc9ccd3,{metalness:.95,roughness:.3});
+const BODY = (q,o) => MM(q.c, Object.assign({}, o, FIN[q.f][1]));
+const glow = (m,v) => { const t = m.userData.em || m; if (t.material && "emissiveIntensity" in t.material) t.material.emissiveIntensity = v; };
+const axial = (q,bands) => { const g = new T.Group(); g.add(MB(CG(.5,.46,24).rotateZ(Math.PI/2),BODY(q)));
+  bands.forEach(([x,c]) => g.add(MB(CG(.515,.05,24).rotateZ(Math.PI/2),MM(c),x,0,0)));
+  [-1,1].forEach(k => { g.add(MB(CG(.07,.27,10).rotateZ(Math.PI/2),STEEL(),k*.365,0,0)); g.add(MB(CG(.07,.28,10),STEEL(),k*.495,-.14,0)); }); return g; };
+const SHG = {
+ chip: q => { const g = new T.Group(); g.add(MB(BG(1,.5,.62),BODY(q,{roughness:.4}),0,-.1,0));
+  [-1,1].forEach(k => { for (let i = 0; i < 4; i++) { const x = -.375+i*.25; g.add(MB(BG(.1,.07,.2),STEEL(),x,-.22,k*.4)); g.add(MB(BG(.1,.3,.05),STEEL(),x,-.37,k*.5)); } });
+  g.add(MB(CG(.07,.02,12),MM(0x9aa3b5),-.38,.15,.18)); g.add(MB(BG(.5,.01,.12),MM(0xaab4c8,{roughness:.8}),.1,.15,0)); return g; },
+ res: q => axial(q,[[-.15,0x6b3a1e],[-.06,0x111111],[.03,0xc0392b],[.15,0xd4af37]]),
+ dio: q => axial(q,[[.15,0xdde1e8]]),
+ led: q => { const g = new T.Group(), lm = {transparent:true,opacity:.88,roughness:.15,emissive:q.c,emissiveIntensity:q.f==="luz"?.8:.1};
+  const dome = MB(new T.SphereGeometry(.45,24,12,0,Math.PI*2,0,Math.PI/2),MM(q.c,lm),0,.05,0);
+  g.add(dome, MB(CG(.45,.55,24),MM(q.c,lm),0,-.22,0), MB(CG(.5,.1,24),MM(q.c,lm),0,-.45,0), MB(BG(.25,.35,.02),MM(0xdddddd,{metalness:.8}),0,-.12,0));
+  [-.15,.15].forEach(x => g.add(MB(CG(.03,.25,8),STEEL(),x,-.6,0))); g.userData.em = dome; return g; },
+ cap: q => { const g = new T.Group(); g.add(MB(CG(.5,.82,28),BODY(q,{metalness:.5,roughness:.35})), MB(CG(.505,.1,28),MM(0x15151a),0,-.4,0), MB(CG(.46,.02,28),MM(0xcfd3da,{metalness:.9,roughness:.3}),0,.41,0),
+  MB(BG(.5,.012,.05),MM(0x7d828c),0,.42,0), MB(BG(.05,.012,.5),MM(0x7d828c),0,.42,0), MB(BG(.18,.7,.02),MM(0xf2f2f2,{roughness:.8}),0,0,.5));
+  [-.18,.18].forEach(x => g.add(MB(CG(.03,.25,8),STEEL(),x,-.55,0))); return g; },
+ con: q => { const g = new T.Group(); g.add(MB(BG(1,.4,.9),BODY(q,{roughness:.6}),0,-.25,0)); for (let i = 0; i < 8; i++) g.add(MB(BG(.05,.62,.05),GOLD(),-.4375+i*.125,0,0)); return g; },
+ trs: q => { const g = new T.Group(); g.add(MB(new T.CylinderGeometry(.5,.5,.7,20,1,false,0,Math.PI).rotateY(-Math.PI/2),BODY(q),0,.05,0), MB(BG(.01,.5,.9),BODY(q),0,.05,0));
+  [-.25,0,.25].forEach(x => g.add(MB(CG(.04,.3,8),GOLD(),x,-.45,0))); return g; }
+};
+["chip","res","led","cap","con","trs","dio"].forEach(k => { SH[k] = SH.box; });
+Object.assign(NM, {chip:"Chip",res:"Resistencia",led:"LED",cap:"Condensador",con:"Conector",trs:"Transistor",dio:"Diodo"});
+// --- geometría común: contorno de cada pieza y rayado (relleno en zigzag)
+function foot(q){ const w = q.k[0]/2, d = q.k[2]/2, a = q.r*Math.PI/180, c = Math.cos(a), s = Math.sin(a), n = {cyl:36,sph:36,cone:36,hex:6}[q.s], pts = [];
+  if (n) for (let i = 0; i < n; i++) { const t = i/n*Math.PI*2; pts.push([Math.sin(t)*w, Math.cos(t)*d]); } else [[-w,-d],[w,-d],[w,d],[-w,d]].forEach(p => pts.push(p));
+  return pts.map(([x,z]) => [q.p[0]+x*c+z*s, q.p[2]-x*s+z*c]); }
+function hatch(P, sp, ins){ let z0 = 1e9, z1 = -1e9; P.forEach(p => { z0 = Math.min(z0,p[1]); z1 = Math.max(z1,p[1]); });
+  const rows = [], out = []; for (let z = z0+ins; z <= z1-ins+1e-6; z += sp) rows.push(z); if (!rows.length) rows.push((z0+z1)/2);
+  rows.forEach((z,k) => { const xs = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i+1)%P.length]; if ((a[1] <= z && b[1] > z) || (b[1] <= z && a[1] > z)) xs.push(a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1])); }
+    xs.sort((m,n) => m-n); if (xs.length < 2) return; let x0 = xs[0]+ins, x1 = xs[xs.length-1]-ins; if (x1 < x0) x0 = x1 = (xs[0]+xs[xs.length-1])/2;
+    out.push(k%2 ? [x1,z] : [x0,z], k%2 ? [x0,z] : [x1,z]); }); return out; }
+// --- plancha láser con huecos reales (se cortan solo donde pasa el láser)
+function sheet(){ if (SHEET) { piv.remove(SHEET); SHEET.geometry.dispose(); SHEET = null; } if (TOOL !== "las" || !piv) return;
+  try { const [w,d] = TL.las.bed, sh = new T.Shape(); sh.moveTo(-w/2,d/2); sh.lineTo(w/2,d/2); sh.lineTo(w/2,-d/2); sh.lineTo(-w/2,-d/2); sh.closePath();
+    cur.forEach(q => { const h = new T.Path(); foot(q).forEach(([x,z],i) => i ? h.lineTo(x,-z) : h.moveTo(x,-z)); h.closePath(); sh.holes.push(h); });
+    const m = TL.las.mats[CF.m]; SHEET = new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.15,bevelEnabled:false}).rotateX(-Math.PI/2), MM(m[1],Object.assign({side:T.DoubleSide},FIN[m[2]][1]))); piv.add(SHEET); } catch(e) { SHEET = null; } }
+function laserReset(){ LD = []; CUTT = []; CUTD = []; ENG = []; if (TR) { piv.remove(TR); TR.geometry.dispose(); TR = null; } LSIG = ""; const s = $("ls"); if (s) s.textContent = ""; }
+function lrep(){ const s = $("ls"); if (!s || TOOL !== "las") return; s.innerHTML = cur.map((q,i) => { const d = LD[i]||0, nm = esc((q.n||NM[q.s])+" "+(i+1));
+  return CUTT[i] ? "✅ "+nm+": cortada" : d ? "⚠️ "+nm+": profundidad "+Math.round(d*100)+"%, no se separó (sube la potencia, baja la velocidad o usa más pasadas)" : ENG[i] ? "🔥 "+nm+": "+(CF.o===1?"grabada":"marcada") : ""; }).filter(Boolean).join("<br>") || "Aún no se ha cortado nada."; }
+// --- bloque de material de la CNC (se desgasta de verdad al fresar)
+function stock(){ if (!piv) return; if (STK) { piv.remove(STK); STK.geometry.dispose(); } const g = new T.BoxGeometry(10,.8,8,GW,1,GH), pa = g.attributes.position; CV = {}; HM = new Float32Array((GW+1)*(GH+1));
+  for (let v = 0; v < pa.count; v++) if (pa.getY(v) > 0) { const c = Math.round((pa.getX(v)+5)/.1)*(GH+1)+Math.round((pa.getZ(v)+4)/.1); (CV[c] = CV[c]||[]).push(v); }
+  const m = TL.cnc.mats[CF.m]; STK = new T.Mesh(g, MM(m[1],Object.assign({flatShading:true},FIN[m[2]][1]))); STK.position.y = .4; piv.add(STK); DIRTY = false; }
+function carve(x,z,r,d){ if (!HM || !STK) return; const i0 = Math.max(0,Math.floor((x-r+5)/.1)), i1 = Math.min(GW,Math.ceil((x+r+5)/.1)), k0 = Math.max(0,Math.floor((z-r+4)/.1)), k1 = Math.min(GH,Math.ceil((z+r+4)/.1)), pa = STK.geometry.attributes.position;
+  for (let i = i0; i <= i1; i++) for (let k = k0; k <= k1; k++) { const dx = i*.1-5-x, dz = k*.1-4-z; if (dx*dx+dz*dz > r*r) continue; const c = i*(GH+1)+k; if (HM[c] >= d) continue; HM[c] = d; (CV[c]||[]).forEach(v => pa.setY(v,.4-d)); DIRTY = true; } }
+const RAD = () => [.15,.3,.4][CF.o];
+function buildPath(){ const las = TOOL==="las", md = CF.o, n = CF.n||1, S = [], C = [], ids = las && ONLY !== null && cur[ONLY] ? [ONLY] : cur.map((_,i) => i); let cum = 0;
+  for (let p = 1; p <= n; p++) ids.forEach(i => { const q = cur[i], f = foot(q); let pts = las ? (md===0 ? f.concat([f[0]]) : hatch(f, md===1 ? .14 : .6, 0)) : hatch(f, RAD()*1.6, RAD());
+    if (pts.length < 2) pts = [[q.p[0]-.02,q.p[2]],[q.p[0]+.02,q.p[2]]]; const y = las ? .17 : .8-Math.min(6,CF.s*p)/10, c = {i, end:0};
+    for (let k = 1; k < pts.length; k++) { const a = V(pts[k-1][0],y,pts[k-1][1]), b = V(pts[k][0],y,pts[k][1]); cum += a.distanceTo(b); S.push({a,b,e:cum,c:C.length}); } c.end = cum; C.push(c); });
+  PATH = S; PC = C; TOT = cum; CI = 0; DS = 0; SI = 0; PD = 0; PP = null;
+  if (TR) { piv.remove(TR); TR.geometry.dispose(); TR = null; }
+  if (las) { const A = new Float32Array(S.length*6); TR = new T.LineSegments(new T.BufferGeometry().setAttribute("position",new T.BufferAttribute(A,3)), new T.LineBasicMaterial({color:0xff3b2f})); TR.frustumCulled = false; TR.geometry.setDrawRange(0,0); piv.add(TR); } }
+let PD = 0;
+function fin(c){ if (TOOL !== "las") return; const i = c.i, md = CF.o;
+  if (md===0) { LD[i] = Math.min(1,(LD[i]||0)+eff()); if (LD[i] >= .98) CUTT[i] = 1; } else ENG[i] = Math.min(1,(ENG[i]||0)+(md===1 ? .55*CF.s/100*(30/(CF.v||30))+.15 : .25)); }
+function pathTick(dt){ if (!HEAD || !PATH.length) return; const las = TOOL==="las";
+  if (!PAUSED) PD = Math.min(TOT, PD+dt*(CF.v||30)*(las ? .15 : .1));
+  while (SI < PATH.length-1 && PATH[SI].e < PD) SI++;
+  const s = PATH[SI], b0 = SI ? PATH[SI-1].e : 0, f = Math.min(1,Math.max(0,(PD-b0)/Math.max(1e-6,s.e-b0))), pos = s.a.clone().lerp(s.b,f);
+  if (las) { const A = TR.geometry.attributes.position; while (DS < SI) { const q = PATH[DS++]; A.setXYZ(DS*2-2,q.a.x,q.a.y,q.a.z); A.setXYZ(DS*2-1,q.b.x,q.b.y,q.b.z); } A.setXYZ(SI*2,s.a.x,s.a.y,s.a.z); A.setXYZ(SI*2+1,pos.x,pos.y,pos.z); A.needsUpdate = true; TR.geometry.setDrawRange(0,SI*2+2); }
+  else if (PP && PP.c === s.c) { const d = .8-pos.y, r = RAD(), n = Math.max(1,Math.ceil(PP.p.distanceTo(pos)/.07)); for (let k = 1; k <= n; k++) { const u = PP.p.clone().lerp(pos,k/n); carve(u.x,u.z,r,d); } }
+  PP = {p:pos, c:s.c}; HEAD.position.copy(pos); if (!las) HEAD.children[1].rotation.y += dt*30;
+  while (CI < PC.length && PD >= PC[CI].end-1e-6) fin(PC[CI++]);
+  const st = $("ls"); if (st && las) st.textContent = "Trabajando… "+Math.round(PD/Math.max(TOT,1e-6)*100)+"% · contorno "+Math.min(CI+1,PC.length)+" de "+PC.length;
+  if (PD >= TOT) { if (las) { const A = TR.geometry.attributes.position; while (DS < PATH.length) { const q = PATH[DS++]; A.setXYZ(DS*2-2,q.a.x,q.a.y,q.a.z); A.setXYZ(DS*2-1,q.b.x,q.b.y,q.b.z); } A.needsUpdate = true; } simStop(); lrep(); } }
+function mtxt(){ const e = $("mst"); if (e) e.textContent = "Fresa en X "+MC.x.toFixed(1)+" · Z "+MC.z.toFixed(1)+" · profundidad "+(MC.d*10).toFixed(0)+" mm · husillo "+(MC.sp ? "encendido" : "apagado"); }
+function manual(f){ if (!MC.on || !HEAD) return; const r = RAD(), cl = (v,a,b) => Math.max(a,Math.min(b,v));
+  if (f==="spin") MC.sp = !MC.sp;
+  else if (f==="zdn" || f==="zup") { MC.d = cl(MC.d+(f==="zdn" ? 1 : -1)*CF.s/10,0,.6); if (MC.sp && MC.d > 0) carve(MC.x,MC.z,r,MC.d); }
+  else { const nx = cl(MC.x+(f==="mxp" ? MC.st : f==="mxm" ? -MC.st : 0),-5,5), nz = cl(MC.z+(f==="mzp" ? MC.st : f==="mzm" ? -MC.st : 0),-4,4);
+    if (MC.sp && MC.d > 0) { const n = Math.max(1,Math.ceil(Math.hypot(nx-MC.x,nz-MC.z)/.07)); for (let k = 1; k <= n; k++) carve(MC.x+(nx-MC.x)*k/n, MC.z+(nz-MC.z)*k/n, r, MC.d); } MC.x = nx; MC.z = nz; }
+  HEAD.position.set(MC.x,.8-MC.d,MC.z); mtxt(); }
+function mHead(){ HEAD = new T.Group(); add(HEAD,cy(.25,1.2,0x8794b0,{metalness:.8}),0,.9,0); add(HEAD,cy(.08,.6,0xff8c28),0,.3,0); piv.add(HEAD); if (!STK) stock(); HEAD.position.set(MC.x,.8-MC.d,MC.z); }
+function ctl(f){
+  if (f==="simsel") { ONLY = SEL; simStart(); return 1; }
+  if (f==="pause") { PAUSED = !PAUSED; const e = $("pz"); if (e) e.textContent = PAUSED ? "▶ Continuar" : "⏸ Pausa"; return 1; }
+  if (f==="lreset") { laserReset(); refresh(); lrep(); return 1; }
+  if (f==="sreset") { stock(); return 1; }
+  if (f==="man") { const was = MC.on; simStop(); MC.on = !was; if (MC.on) mHead(); fn(); return 1; }
+  if (/^(m[xz][mp]|zdn|zup|spin)$/.test(f)) { manual(f); return 1; }
+  return 0; }
+let W = [], PLAY = true, SIMON = false, LAYER = 100, HEAD = null, PATH = [], PL = 0, WG, PU = [], LT = 0;
+function anim(g, ps, t, on){ g.children.forEach((m,i) => { const q = ps[i]; if (!q) return; let [x,y,z] = q.p, sc1 = 1, ry = q.r*Math.PI/180, rz = 0, vis = true; const a = on ? q.a : "";
+  if (a==="giro") ry += t*1.5; else if (a==="flota") y += Math.sin(t*2+i)*.4; else if (a==="pulso") sc1 = 1+Math.sin(t*3+i)*.12; else if (a==="balanceo") rz = Math.sin(t*2.5+i)*.3;
+  else if (a==="orbita") { const r = Math.hypot(x,z), an = Math.atan2(z,x)+t*.6; x = Math.cos(an)*r; z = Math.sin(an)*r; }
+  else if (a==="parpadeo") { if (q.f==="luz") glow(m,.2+.8*(Math.sin(t*5+i)>0?1:0)); else vis = Math.sin(t*5+i) > -.3; }
+  if (g === MG && TOOL === "las" && SHEET) { const cd = CUTD[i]||0; y += cd*.12; sc1 *= .995-cd*.035; if (m.material && m.material.color) m.material.color.set(q.c).multiplyScalar(1-.45*(ENG[i]||0)); }
+  m.visible = vis; m.position.set(x,y,z); m.rotation.set(0,ry,rz); m.scale.set(q.k[0]*sc1,q.k[1]*sc1,q.k[2]*sc1); }); }
+const SL = {imp:"impresión",cnc:"fresado",las:"corte",ele:"circuito"};
+const topH = () => Math.max(.1, ...cur.map(q => q.p[1]+q.k[1]/2));
+function layerApply(){ CP.constant = LAYER >= 100 ? 99 : topH()*LAYER/100; }
+function along(P, d){ let acc = 0; for (let i = 1; i < P.length; i++) { const l = P[i].distanceTo(P[i-1]); if (acc+l >= d) return P[i-1].clone().lerp(P[i], (d-acc)/(l||1)); acc += l; } return P[P.length-1].clone(); }
+function simStart(){ simStop(); MC.on = false; SIMON = true; PAUSED = false; PL = 0; const b = $("sim"); if (b) b.textContent = simTxt(); LSIG = sigNow(); HEAD = new T.Group();
+  if (TOOL==="cnc") { add(HEAD,cy(.25,1.2,0x8794b0,{metalness:.8}),0,.9,0); add(HEAD,cy(.08,.6,0xff8c28),0,.3,0); if (!STK) stock(); }
+  else if (TOOL==="las") { add(HEAD,cy(.04,4,0xff2222,gl(0xff2222)),0,2,0); add(HEAD,bx(.6,.5,.6,0x3b4a66),0,4.25,0); add(HEAD,sp(.14,0xffffff,gl(0xff4444)),0,0,0); }
+  else if (TOOL==="imp") add(HEAD,new T.Mesh(new T.ConeGeometry(.2,.5,16).rotateX(Math.PI),mt(0xffd24d,gl(0xffd24d))),0,.25,0);
+  else HEAD.visible = false;
+  piv.add(HEAD); if (TOOL==="cnc" || TOOL==="las") buildPath(); }
+function simStop(){ SIMON = false; if (HEAD && HEAD.parent) HEAD.parent.remove(HEAD); HEAD = null; LAYER = 100; CP.constant = 99; if (TR) TR.material.color.setHex(0x2a1608); PAUSED = false; PP = null; MC.on = false; const b = $("sim"); if (b) b.textContent = simTxt(); if ($("lv")) { $("lv").value = 100; $("ly").textContent = "100%"; } }
+function tickFn(t){ const dt = Math.min(t-LT,.1); LT = t; if (HL) HL.update(); anim(MG, cur, t, PLAY);
+  CUTT.forEach((v,i) => { CUTD[i] = (CUTD[i]||0)+((v||0)-(CUTD[i]||0))*Math.min(1,dt*5); }); if (DIRTY && STK) { STK.geometry.attributes.position.needsUpdate = true; DIRTY = false; } if (MC.on && MC.sp && HEAD) HEAD.children[1].rotation.y += dt*30;
+  if (SIMON) { PL += dt;
+    if (TOOL==="imp" && HEAD) { LAYER = Math.min(100, PL*12%130); layerApply(); HEAD.position.set(Math.sin(PL*2.3)*3, topH()*LAYER/100+.01, Math.cos(PL*5)*2); }
+    else if ((TOOL==="cnc" || TOOL==="las") && HEAD) pathTick(dt);
+    else if (TOOL==="ele") MG.children.forEach((m,i) => { if (cur[i] && cur[i].f==="luz") glow(m,.2+.8*(Math.sin(PL*6+i)>0?1:0)); }); }
+  PU.forEach((p,k) => { p.m.visible = SIMON && TOOL==="ele"; if (p.m.visible) p.m.position.lerpVectors(p.a,p.b,(PL*.6+k*.3)%1); }); }
+function wires(){ while (WG.children.length) WG.remove(WG.children[0]); PU = [];
+  W.forEach(([i,j]) => { const a = cur[i], b = cur[j]; if (!a || !b) return; const A = V(a.p[0],a.p[1]+a.k[1]/2,a.p[2]), B = V(b.p[0],b.p[1]+b.k[1]/2,b.p[2]); link(WG,A,B,0xd98a4a); PU.push({m:add(WG,sp(.09,0xffd24d,gl(0xffd24d))),a:A,b:B}); }); }
+function warn(){ const out = []; cur.forEach((q,i) => { const nm = esc((q.n||NM[q.s])+" "+(i+1)), b = q.p[1]-q.k[1]/2;
+  if (Math.abs(q.p[0])+q.k[0]/2 > 5.01 || Math.abs(q.p[2])+q.k[2]/2 > 4.01) out.push(nm+": sale del área de trabajo.");
+  if (TOOL==="imp" && b > .05 && !cur.some((o,j) => j !== i && Math.abs(o.p[1]+o.k[1]/2-b) < .1 && Math.abs(o.p[0]-q.p[0]) < (o.k[0]+q.k[0])/2 && Math.abs(o.p[2]-q.p[2]) < (o.k[2]+q.k[2])/2)) out.push(nm+": está flotando; necesita soporte o apoyarla."); });
+  return out.length ? out.join("<br>") : "Sin avisos."; }
+function fn(){ const f = $("fn"); if (!f) return; const b = (k,l,x) => '<button class="btn" data-f="'+k+'"'+(x||"")+'>'+l+'</button>'; let h = "<h3>Funciones de "+TL[TOOL].n+"</h3>";
+  if (SL[TOOL]) h += '<p><button class="btn" id="sim" data-f="sim">'+simTxt()+"</button>"+(TOOL==="las"||TOOL==="cnc" ? " "+b("pause",PAUSED?"▶ Continuar":"⏸ Pausa",' id="pz"') : "")+(TOOL==="las" ? " "+b("simsel","Solo la seleccionada") : "")+"</p>";
+  if (TOOL==="cnc") h += "<p>"+b("man","🎮 Control manual: "+(MC.on?"sí":"no"))+" "+b("sreset","↺ Material nuevo")+"</p>"+(MC.on ? "<div class='pad'><span></span>"+b("mzm","▲")+"<span></span>"+b("mxm","◀")+"<span class='ctr'>Mover</span>"+b("mxp","▶")+"<span></span>"+b("mzp","▼")+"<span></span></div><div class='bd'>"+b("zdn","⬇ Bajar fresa")+b("zup","⬆ Subir fresa")+"</div><p>"+b("spin","🌀 Husillo ON/OFF")+"</p><label>Paso del movimiento</label><select id='mstp'>"+[[.1,"Fino (0.1)"],[.5,"Medio (0.5)"],[1,"Grande (1)"]].map(o => '<option value="'+o[0]+'"'+(o[0]===MC.st?" selected":"")+">"+o[1]+"</option>").join("")+"</select><p class='sub' id='mst'></p>" : "");
+  if (TOOL==="imp") h += "<label>Vista de capas: <output id='ly'>"+LAYER+"%</output></label><input type='range' id='lv' min='1' max='100' value='"+LAYER+"'><p>"+b("drop","Apoyar todas en la cama")+"</p>";
+  if (TOOL==="las") h += "<p>"+b("nest","Acomodar piezas (nesting)")+" "+b("lreset","↺ Reiniciar plancha")+"</p><div class='sub' id='ls'></div>";
+  if (TOOL==="ele") h += "<label>Conectar la pieza seleccionada con</label><select id='wt'>"+cur.map((q,i) => i===SEL ? "" : '<option value="'+i+'">'+esc(q.n||NM[q.s])+' '+(i+1)+'</option>').join("")+"</select><p>"+b("wire","Conectar cable")+" "+b("unwire","Quitar cables")+"</p><p class='sub'>"+W.length+" cable(s)</p>";
+  if (TOOL==="lib") h += "<p>"+b("mirror","Espejo (eje X)")+"</p><label>Repetir la pieza</label><select id='rn'>"+[2,3,4,5,6].map(k => '<option>'+k+'</option>').join("")+"</select><p>"+b("row","En fila")+" "+b("ring","En círculo")+"</p>";
+  if (TOOL!=="ele" && TOOL!=="lib") h += "<label>Revisión</label><p class='sub' id='wn'></p>";
+  f.innerHTML = h; const wn = $("wn"); if (wn) wn.innerHTML = warn(); mtxt(); lrep(); }
+function doFn(f){ const q = cur[SEL];
+  if (f==="drop") cur.forEach(p => p.p[1] = p.k[1]/2);
+  else if (f==="nest") { let x = -4.8, z = -3.8, row = 0; [...cur].sort((a,b) => b.k[2]-a.k[2]).forEach(p => { if (x+p.k[0] > 4.8) { x = -4.8; z += row+.2; row = 0; } p.p[0] = x+p.k[0]/2; p.p[2] = z+p.k[2]/2; x += p.k[0]+.2; row = Math.max(row,p.k[2]); }); }
+  else if (f==="wire") { const j = +$("wt").value; if (q && $("wt").value !== "" && !W.some(w => w.includes(SEL) && w.includes(j))) W.push([SEL,j]); }
+  else if (f==="unwire") W = W.filter(w => !w.includes(SEL));
+  else if (f==="mirror" && q && cur.length < 200) cur.push(clean(Object.assign({}, q, {p:[-q.p[0],q.p[1],q.p[2]], r:(360-q.r)%360})));
+  else if ((f==="row" || f==="ring") && q) { const N = +$("rn").value, R0 = Math.hypot(q.p[0],q.p[2]) || 2.5, a0 = Math.atan2(q.p[2],q.p[0]);
+    for (let i = 1; i < N && cur.length < 200; i++) cur.push(clean(Object.assign({}, q, f==="row" ? {p:[q.p[0]+i*(q.k[0]+.3),q.p[1],q.p[2]]} : {p:[Math.cos(a0+i*2*Math.PI/N)*R0,q.p[1],Math.sin(a0+i*2*Math.PI/N)*R0], r:(q.r+i*360/N)%360}))); }
+  cur = cur.map(clean); refresh(); edit(); }
+const $ = id => document.getElementById(id), fmt = m => m >= 60 ? (m/60).toFixed(1)+" h" : Math.round(m)+" min", sn = v => +(SNAP ? Math.round(v/ST)*ST : v).toFixed(2);
+const six = [["Cubo","box",[2,2,2]],["Cilindro","cyl",[1.6,2.4,1.6]],["Esfera","sph",[2,2,2]],["Cono","cone",[1.8,2.4,1.8]],["Hexágono","hex",[2,1,2]],["Pirámide","pir",[2,2,2]]];
+const TL = {
+ imp:{n:"Impresora 3D",ic:"🖨️",bed:[10,8,.3,0x2b3a5a],ml:"Filamento",mats:[["PLA","#ff8c28","mate"],["PETG","#2fa38a","brillo"],["ABS","#e8edf5","mate"],["Resina","#7fb0ff","brillo"]],ol:"Altura de capa",ov:["0.1 mm","0.2 mm","0.3 mm"],sl:"Relleno",smin:10,smax:100,su:"%",s0:20,lib:six},
+ cnc:{n:"CNC",ic:"🛠️",bed:[10,8,.5,0x8794b0],ml:"Material",mats:[["Madera","#c89b6a","mate"],["Aluminio","#b8c2d1","metal"],["Acrílico","#8cd7ff","vidrio"]],ol:"Fresa",ov:["3 mm","6 mm","8 mm"],sl:"Profundidad de pasada",smin:1,smax:5,su:" mm",s0:2,vl:"Avance (velocidad)",v0:40,pn:1,
+  lib:[["Bloque","box",[3,1.2,2]],["Placa","box",[4,.4,3]],["Eje","cyl",[.8,3,.8]],["Disco","cyl",[2.4,.5,2.4]],["Hexágono","hex",[2,1,2]],["Agujero","cyl",[.6,.1,.6],"#0e1524"]]},
+ las:{n:"Cortadora láser",ic:"🔴",bed:[10,8,.2,0x3b4a66],ml:"Plancha",mats:[["MDF","#c89b6a","mate"],["Acrílico","#ff8c28","vidrio"],["Cartón","#b88a5a","mate"],["Contrachapado","#e0c08a","mate"]],ol:"Modo",ov:["Cortar","Grabar","Marcar"],sl:"Potencia",smin:10,smax:100,su:"%",s0:70,vl:"Velocidad",v0:30,pn:1,
+  lib:[["Panel","box",[3,.15,2]],["Tira","box",[4,.15,.6]],["Disco","cyl",[2.4,.15,2.4]],["Hexágono","hex",[2,.15,2]]]},
+ ele:{n:"Electrónica",ic:"🔌",bed:[10,8,.2,0x1f7a4d],ml:"Acabado del componente",mats:[["Plástico negro","#1c2438","mate"],["Cobre","#d98a4a","metal"],["Cerámica","#e8edf5","brillo"]],ol:"Color de la placa",ov:["Verde","Azul","Negra"],oc:[0x1f7a4d,0x1f4078,0x1c2438],sl:"Tensión",smin:3,smax:12,su:" V",s0:5,
+  lib:[["Chip DIP-8","chip",[2.2,.5,1.5],"#1c2438","mate"],["Resistencia","res",[2.4,.5,.5],"#d9b382","mate"],["LED","led",[.7,.9,.7],"#ff4d4d","luz"],["Condensador","cap",[.8,1.2,.8],"#2a4f9a","mate"],["Conector de pines","con",[2.4,.7,.5],"#1c2438","mate"],["Transistor","trs",[.8,1,.8],"#1c2438","mate"],["Diodo","dio",[1.6,.4,.4],"#1c2438","mate"]]},
+ lib:{n:"Libre",ic:"✨",bed:[10,8,.2,0x27344f],round:1,ml:"Material",mats:[["Plástico","#ff8c28","mate"],["Metal","#b8c2d1","metal"],["Madera","#c89b6a","mate"],["Neón","#2fe68c","luz"]],lib:six}
+};
+function est(){
+  const ps = cur.map(clean); if (!ps.length) return "Añade piezas para ver la estimación.";
+  const F = {box:1,cyl:.785,hex:.65,sph:.52,cone:.26,pir:.33}, V = ps.reduce((a,q) => a+q.k[0]*q.k[1]*q.k[2]*(F[q.s]||.5), 0),
+   P = ps.reduce((a,q) => a+(q.s==="box"||q.s==="pir" ? 2*(q.k[0]+q.k[2]) : Math.PI*(q.k[0]+q.k[2])/2), 0), H = Math.max(...ps.map(q => q.p[1]+q.k[1]/2));
+  if (TOOL==="imp") { const ly = [.1,.2,.3][CF.o]; return "≈ "+(V*1.24*(.25+.75*CF.s/100)).toFixed(0)+" g de filamento y "+fmt(V*6*(.2/ly)*(.7+CF.s/70))+" de impresión (1 unidad = 1 cm; valores aproximados)."; }
+  if (TOOL==="cnc") return "Profundidad total "+Math.min(6,CF.s*(CF.n||1))+" mm en "+(CF.n||1)+" pasada(s) de "+CF.s+" mm · fresa Ø"+["3","6","8"][CF.o]+" mm · "+ps.length+" zona(s) a fresar.";
+  if (TOOL==="las") return ps.length+" pieza(s) · recorrido de corte ≈ "+P.toFixed(0)+" cm."+(CF.o===0 ? " Con "+(CF.n||1)+" pasada(s) llega al "+Math.round(Math.min(1,eff()*(CF.n||1))*100)+"% del grosor"+(eff()*(CF.n||1) >= .98 ? " → corta." : " → no atraviesa.") : "");
+  if (TOOL==="ele") return ps.length+" componente(s) · alimentación "+CF.s+" V.";
+  return ps.length+" pieza(s) · volumen ≈ "+V.toFixed(1)+" unidades³.";
+}
+function bed(){
+  while (BED.children.length) BED.remove(BED.children[0]);
+  const t = TL[TOOL], [w,d,h,c] = t.bed, col = t.oc ? t.oc[CF.o] : c;
+  if (t.round) { add(BED, cy(5,h,col), 0,-h/2,0); const g = new T.Mesh(new T.TorusGeometry(5,.06,8,72), mt(0x8cd7ff,gl(0x8cd7ff))); g.rotation.x = Math.PI/2; add(BED,g,0,.02,0); }
+  else { add(BED, bx(w,h,d,col,{metalness:TOOL==="cnc"?.7:.15}), 0,-h/2,0); const gr = new T.GridHelper(w, TOOL==="las"?20:10, 0x8cd7ff, 0x5b7aa8); gr.scale.z = d/w; gr.position.y = .01; BED.add(gr); }
+  if (TOOL==="imp") { [-w/2,w/2].forEach(x => add(BED, bx(.3,7,.3,0x8794b0), x,3.5,-d/2)); add(BED, bx(w+.3,.3,.3,0x8794b0), 0,7,-d/2); }
+  if (TOOL==="cnc") { [-4,-2,0,2,4].forEach(x => add(BED, bx(.18,.04,d,0x27344f), x,.02,0)); if (!STK) stock(); } else if (STK) { piv.remove(STK); STK = null; }
+  if (TOOL==="ele") { for (let x = -4.5; x <= 4.5; x++) for (let z = -3.5; z <= 3.5; z++) add(BED, cy(.1,.02,0xd4af37,{metalness:.9,roughness:.3}), x,.012,z);
+    [[-4.7,-3.7],[4.7,-3.7],[-4.7,3.7],[4.7,3.7]].forEach(([x,z]) => { add(BED, cy(.22,.03,0xd4af37,{metalness:.9}), x,.015,z); add(BED, cy(.12,.04,0x0e1524), x,.02,z); }); }
+}
+function tabs(){ $("tabs").innerHTML = Object.keys(TL).map(k => '<button class="tab'+(k===TOOL?' on':'')+'" data-t="'+k+'">'+TL[k].ic+' '+TL[k].n+'</button>').join(""); }
+function lib(){ $("lib").innerHTML = TL[TOOL].lib.map((p,i) => '<button class="chip" data-l="'+i+'">+ '+p[0]+'</button>').join(""); }
+function lst(){ $("plst").innerHTML = cur.length ? cur.map((q,i) => '<button class="chip'+(i===SEL?' on':'')+'" data-i="'+i+'">'+esc(q.n||NM[q.s])+' '+(i+1)+'</button>').join("") : "<span class='sub'>Todavía no hay piezas.</span>"; }
+function conf(){ const t = TL[TOOL], op = (a,i) => a.map((x,j) => '<option value="'+j+'"'+(j===i?' selected':'')+'>'+x+'</option>').join("");
+  $("cf").innerHTML = "<h3>Ajustes de "+t.n+"</h3><label>"+t.ml+"</label><select id='cm'>"+op(t.mats.map(m => m[0]),CF.m)+"</select>"
+   + (t.ol ? "<label>"+t.ol+"</label><select id='co'>"+op(t.ov,CF.o)+"</select>" : "")
+   + (t.sl ? "<label>"+t.sl+": <output id='os'>"+CF.s+t.su+"</output></label><input type='range' id='cs' min='"+t.smin+"' max='"+t.smax+"' value='"+CF.s+"'>" : "")
+   + (t.vl ? "<label>"+t.vl+": <output id='ov'>"+(CF.v||t.v0)+"</output></label><input type='range' id='cv' min='5' max='100' value='"+(CF.v||t.v0)+"'>" : "")
+   + (t.pn ? "<label>Pasadas</label><select id='cn'>"+op(["1 pasada","2 pasadas","3 pasadas"],(CF.n||1)-1)+"</select>" : ""); }
+function edit(){
+  const q = cur[SEL], e = $("ed"), b = (a,l) => '<button class="btn" data-a="'+a+'">'+l+'</button>'; fn();
+  if (!q) { e.innerHTML = "<h3>Pieza seleccionada</h3><p>Toca una pieza en la escena o en la lista para moverla, girarla y cambiarle el tamaño y el color.</p>"; refresh(); return; }
+  e.innerHTML = "<h3>"+esc(q.n||NM[q.s])+" "+(SEL+1)+"</h3><div class='pad'><span></span>"+b("zm","▲")+"<span></span>"+b("xm","◀")+"<span class='ctr'>Mover</span>"+b("xp","▶")+"<span></span>"+b("zp","▼")+"<span></span></div>"
+   + "<div class='bd'>"+b("yp","⬆ Subir")+b("ym","⬇ Bajar")+b("rl","⟲ Girar")+b("rr","⟳ Girar")+"</div><p class='sub' id='pos'></p>"
+   + "<label>Paso del movimiento</label><select id='st'>"+[["0.1","Fino (0.1)"],["0.5","Medio (0.5)"],["1","Grande (1)"]].map(o => '<option value="'+o[0]+'"'+(+o[0]===ST?' selected':'')+'>'+o[1]+'</option>').join("")+"</select>"
+   + "<label><input type='checkbox' class='ck' id='sn'"+(SNAP?" checked":"")+">Ajustar a la cuadrícula</label>"
+   + ["Ancho","Alto","Fondo"].map((l,i) => "<label>"+l+": <output id='o"+i+"'>"+q.k[i].toFixed(1)+"</output></label><input type='range' id='k"+i+"' min='.2' max='8' step='.1' value='"+q.k[i]+"'>").join("")
+   + "<label><input type='checkbox' class='ck' id='pr'>Mantener proporción</label>"
+   + "<div class='bd'><div><label>Color</label><input id='c' type='color' value='"+q.c+"'></div><div><label>Acabado</label><select id='f'>"+Object.keys(FIN).map(k => '<option value="'+k+'"'+(k===q.f?' selected':'')+'>'+FIN[k][0]+'</option>').join("")+"</select></div></div>"
+   + "<label>Animación de la pieza</label><select id='an'>"+AN.map(o => '<option value="'+o[0]+'"'+(o[0]===q.a?' selected':'')+'>'+o[1]+'</option>').join("")+"</select><div class='sw'>"+["#ff8c28","#3d6fb5","#2fa38a","#e8edf5","#1c2438","#ff4d4d","#ffd24d","#c89b6a"].map(c => '<button class="swb" data-c="'+c+'" style="background:'+c+'" aria-label="Color '+c+'"></button>').join("")+"</div>"
+   + "<p>"+b("dup","Duplicar")+" "+b("base","Apoyar en la base")+" <button class='btn red' data-a='del'>Borrar</button></p>";
+  refresh();
+}
+function hl(){ if (HL) { sc.remove(HL); HL = null; } const m = cur[SEL] && MG.children[SEL]; if (m) { HL = new T.BoxHelper(m, 0xffffff); sc.add(HL); } }
+function refresh(){ draw(MG,cur); hl(); lst(); wires(); $("est").textContent = est(); const wn = $("wn"); if (wn) wn.innerHTML = warn(); layerApply(); if ((TOOL==="cnc" || TOOL==="las") && LSIG && LSIG !== sigNow()) { simStop(); if (TOOL==="las") laserReset(); LSIG = ""; } sheet(); const q = cur[SEL], p = $("pos"); if (q && p) p.textContent = "Posición: X "+q.p[0]+" · altura "+q.p[1]+" · Z "+q.p[2]+" · giro "+q.r+"°"; }
+function snap(){ const s = JSON.stringify([cur,W]); if (HIST[HIST.length-1] !== s) { HIST.push(s); if (HIST.length > 60) HIST.shift(); } }
+function undo(){ if (!HIST.length) return; const h = JSON.parse(HIST.pop()); cur = h[0].map(clean); W = h[1]||[]; if (SEL >= cur.length) SEL = null; refresh(); edit(); }
+function addP(l,s,k,c,f){ if (cur.length >= 200) return; snap(); const m = TL[TOOL].mats[CF.m], i = cur.length; cur.push(clean({n:l,s,k,c:c||m[1],f:f||m[2],p:[-3+(i%4)*2, k[1]/2, -2+(Math.floor(i/4)%3)*2]})); SEL = cur.length-1; edit(); }
+function act(a){
+  const q = cur[SEL], d = {xm:[-1,0],xp:[1,0],zm:[0,-1],zp:[0,1]}[a];
+  if (d) { const th = Math.round(piv.rotation.y/(Math.PI/2))*Math.PI/2, c = Math.round(Math.cos(th)), s = Math.round(Math.sin(th)); q.p[0] = sn(q.p[0]+(d[0]*c-d[1]*s)*ST); q.p[2] = sn(q.p[2]+(d[0]*s+d[1]*c)*ST); }
+  else if (a==="yp" || a==="ym") q.p[1] = sn(q.p[1]+(a==="yp"?ST:-ST));
+  else if (a==="rl" || a==="rr") q.r = ((q.r+(a==="rr"?15:-15))%360+360)%360;
+  else if (a==="base") q.p[1] = q.k[1]/2;
+  else if (a==="dup") { if (cur.length < 200) { cur.push(Object.assign(JSON.parse(JSON.stringify(q)), {p:[q.p[0]+1,q.p[1],q.p[2]+1]})); SEL = cur.length-1; } }
+  else if (a==="del") { const d = SEL; cur.splice(d,1); W = W.filter(w => !w.includes(d)).map(w => w.map(v => v > d ? v-1 : v)); SEL = null; }
+  if (cur[SEL]) cur[SEL] = clean(cur[SEL]);
+  refresh(); if (a==="dup" || a==="del") edit();
+}
+function setTool(k){ simStop(); TOOL = k; CF = {m:0,o:0,s:TL[k].s0||0,v:TL[k].v0||0,n:1}; tabs(); conf(); lib(); bed(); laserReset(); MC.on = false; edit(); }
+function openM(m){ HIST = []; cur = (m.parts||[]).map(clean); W = Array.isArray(m.w) ? m.w.map(w => Array.isArray(w) ? w : [w.a,w.b]).filter(w => Array.isArray(w) && w[0] < cur.length && w[1] < cur.length) : []; SEL = null; simStop(); if (TL[m.tool]) { TOOL = m.tool; CF = Object.assign({m:0,o:0,s:TL[m.tool].s0||0,v:TL[m.tool].v0||0,n:1}, m.cfg||{}); laserReset(); } if ($("ed")) { tabs(); conf(); lib(); bed(); edit(); window.scrollTo(0,0); } }
+function proto(){
+  app.innerHTML = `<h1 class="t">Prototipado</h1><p class="sub">Elige la herramienta, añade piezas y muévelas con los botones, con el teclado (flechas, Re Pág / Av Pág, R, Supr, Ctrl+Z) o arrastrándolas. Después guárdalo en la galería${LOCAL?" (se guarda en este navegador)":""}.</p>
+  <div class="tabs" id="tabs"></div><div id="stage"><div class="hint">Arrastra una pieza para moverla · arrastra el fondo para girar la vista</div><button class="btn" id="pl">▶ Girar</button><button class="btn" id="pa">✨ Animación: sí</button></div>
+  <div class="cols"><div><div class="box"><h3>Añadir pieza</h3><div class="cp" id="lib"></div><h3>Piezas del prototipo</h3><div class="cp" id="plst"></div><label>Animar todas las piezas</label><select id="aa">${AN.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select><p><button class="btn" id="b-undo">Deshacer</button> <button class="btn red" id="b-clr">Limpiar área de trabajo</button></p></div><div class="box" id="ed"></div></div>
+  <div><div class="box" id="cf"></div><div class="box" id="fn"></div><div class="box"><h3>Estimación</h3><p id="est"></p></div>
+  <div class="box"><h3>Guardar en la galería</h3><label>Nombre del prototipo</label><input id="b-n" maxlength="60"><label>Tu nombre</label><input id="b-a" maxlength="60"><p><button class="btn" id="b-save">Guardar en la galería</button> <span class="sub" id="b-m"></span></p></div></div></div>
+  <h2>Galería de prototipos</h2><div class="grid" id="gal"></div>`;
+  scene({mk: g => { draw(g,cur); return tickFn; }});
+  if (!R) return;
+  R.localClippingEnabled = true; LT = 0; SIMON = false; HEAD = null; LAYER = 100; CP.constant = 99; PL = 0; PU = [];
+  cam.position.set(0,7,12.5); cam.lookAt(0,1,0); auto = false; $("pl").textContent = "▶ Girar";
+  piv.children.filter(c => c !== MG).forEach(c => piv.remove(c)); BED = new T.Group(); piv.add(BED); WG = new T.Group(); piv.add(WG);
+  HL = null; SEL = null; HIST = []; STK = null; SHEET = null; TR = null; LD = []; CUTT = []; CUTD = []; ENG = []; LSIG = ""; MC.on = false; tabs(); conf(); lib(); bed(); edit(); fill();
+  const st = $("stage"), ray = new T.Raycaster(), pt = new T.Vector2(); let dp = null; st.style.touchAction = "none";
+  const ndc = e => { const r = st.getBoundingClientRect(); pt.set((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(pt,cam); };
+  const hit = () => { MG.updateMatrixWorld(); const r = ray.ray.clone().applyMatrix4(new T.Matrix4().copy(MG.matrixWorld).invert()), o = new T.Vector3(); return r.intersectPlane(new T.Plane(V(0,1,0),-cur[SEL].p[1]),o) ? o : null; };
+  st.onpointerdown = e => { if (e.target.closest("button")) return; ndc(e); st.setPointerCapture(e.pointerId); const h = ray.intersectObjects(MG.children,true)[0];
+    if (h) { SEL = h.object.userData.i; snap(); const o = hit(); dp = o ? {x:cur[SEL].p[0]-o.x, z:cur[SEL].p[2]-o.z} : null; edit(); } else drag = e.clientX; };
+  st.onpointermove = e => { if (dp) { ndc(e); const o = hit(); if (o) { const q = cur[SEL]; q.p[0] = Math.max(-6,Math.min(6,sn(o.x+dp.x))); q.p[2] = Math.max(-6,Math.min(6,sn(o.z+dp.z))); MG.children[SEL].position.set(...q.p); } } else if (drag !== null) { piv.rotation.y += (e.clientX-drag)*.01; drag = e.clientX; } };
+  st.onpointerup = st.onpointercancel = () => { if (dp) refresh(); dp = null; drag = null; };
+  $("tabs").onclick = e => { const b = e.target.closest("[data-t]"); if (b) setTool(b.dataset.t); };
+  $("lib").onclick = e => { const b = e.target.closest("[data-l]"); if (b) addP(...TL[TOOL].lib[+b.dataset.l]); };
+  $("plst").onclick = e => { const b = e.target.closest("[data-i]"); if (b) { SEL = +b.dataset.i; edit(); } };
+  $("b-undo").onclick = undo; $("b-clr").onclick = () => { snap(); cur = []; W = []; SEL = null; simStop(); edit(); };
+  $("aa").onchange = e => { snap(); cur.forEach(q => q.a = e.target.value); edit(); };
+  $("pa").onclick = () => { PLAY = !PLAY; $("pa").textContent = "✨ Animación: "+(PLAY?"sí":"no"); };
+  $("fn").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; if (b.dataset.f==="sim") { ONLY = null; SIMON ? simStop() : simStart(); return; } if (ctl(b.dataset.f)) return; snap(); doFn(b.dataset.f); };
+  $("fn").oninput = e => { if (e.target.id==="lv") { LAYER = +e.target.value; $("ly").textContent = LAYER+"%"; layerApply(); } else if (e.target.id==="mstp") MC.st = +e.target.value; };
+  const ed = $("ed"); ed.onpointerdown = () => snap();
+  ed.onclick = e => { const b = e.target.closest("button"); if (!b || SEL === null) return; if (b.dataset.c) { cur[SEL].c = b.dataset.c; $("c").value = b.dataset.c; refresh(); } else if (b.dataset.a) act(b.dataset.a); };
+  ed.oninput = e => { const q = cur[SEL], id = e.target.id, v = e.target.value; if (!q) return;
+    if (/^k\d$/.test(id)) { const i = +id[1], r = v/q.k[i]; if ($("pr").checked) q.k = q.k.map(x => x*r); else q.k[i] = +v; q.k = q.k.map(x => num(x,.1,8,1)); [0,1,2].forEach(j => { $("o"+j).textContent = q.k[j].toFixed(1); $("k"+j).value = q.k[j]; }); }
+    else if (id==="an") q.a = v; else if (id==="c") q.c = v; else if (id==="f") q.f = v; else if (id==="st") ST = +v; else if (id==="sn") SNAP = e.target.checked; else return;
+    refresh(); };
+  $("cf").oninput = e => { const id = e.target.id, v = +e.target.value, t = TL[TOOL];
+    if (id==="cm") { CF.m = v; if (TOOL==="las") { snap(); cur.forEach(q => { q.c = t.mats[v][1]; q.f = t.mats[v][2]; }); laserReset(); edit(); } else if (TOOL==="cnc") { stock(); } else if (cur[SEL]) { snap(); cur[SEL].c = t.mats[v][1]; cur[SEL].f = t.mats[v][2]; edit(); } }
+    else if (id==="co") { CF.o = v; bed(); $("est").textContent = est(); }
+    else if (id==="cs") { CF.s = v; $("os").textContent = v+t.su; $("est").textContent = est(); }
+    else if (id==="cv") { CF.v = v; $("ov").textContent = v; $("est").textContent = est(); }
+    else if (id==="cn") { CF.n = v+1; $("est").textContent = est(); } };
+  document.onkeydown = e => { if (!$("ed") || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key==="z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); return; } if (SEL === null) return;
+    const k = {ArrowLeft:"xm",ArrowRight:"xp",ArrowUp:"zm",ArrowDown:"zp",PageUp:"yp",PageDown:"ym",r:"rr",Delete:"del",Backspace:"del"}[e.key];
+    if (k) { e.preventDefault(); snap(); act(k); } };
+  $("b-save").onclick = async () => { const nm = $("b-n").value.trim(); if (!nm || !cur.length) return msg("b-m","Pon un nombre y añade al menos una pieza.");
+    if (!DB || !canW) return msg("b-m","Necesitas iniciar sesión con acceso de colaborador para guardar.");
+    try { await put("models",{name:nm, tool:TOOL, cfg:CF, author:$("b-a").value.trim()||"Anónimo", parts:cur.map(clean), w:W.map(x => ({a:x[0], b:x[1]}))}); msg("b-m","¡Guardado en la galería!"); } catch (e) { msg("b-m","No se pudo guardar. Revisa el acceso o el espacio del navegador."); } };
+}
+
+// ---------- Exposición: presentación del proyecto (vista previa + PowerPoint) ----------
+let SLI = 0, SLD = [], SNAPC = {}, CURP = null;
+const projList = () => P.map(p => ({k:"p:"+p.id, n:p.t})).concat(PROJS.map(r => ({k:"r:"+r.id, n:r.title+" (registrado)"})));
+function getProj(k){ if (k.slice(0,2)==="p:") return P.find(p => p.id===k.slice(2)); const r = PROJS.find(x => x.id===k.slice(2)); if (!r) return null; const m = MODELS.find(x => x.id===r.model), ok = /^https:\/\//.test(r.link||"");
+  return {t:r.title, tag:r.cat, own:r.author, d:r.desc||"", how:"Proyecto registrado en la vitrina por "+r.author+".", tech:String(r.tech||"").split(",").map(x => x.trim()).filter(Boolean).slice(0,10), ref:[ok?"Enlace del proyecto":"Sin enlace externo", ok?r.link:"", ""],
+    mk: g => { if (m) { draw(g,m.parts); const cp = m.parts.map(clean); return t => anim(g,cp,t,true); } add(g,bx(1.6,1.6,1.6,0x3d6fb5),0,1.1,0); return () => {}; }}; }
+function shot(p, ang){ const key = p.t+"|"+ang; if (key in SNAPC) return SNAPC[key]; let u = "";
+  try { const w = 960, h = 540, r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(w,h,false); r.outputEncoding = T.sRGBEncoding;
+    const sc2 = new T.Scene(), c = new T.PerspectiveCamera(40,w/h,.1,100), pv = new T.Group(), g = new T.Group(), dl = new T.DirectionalLight(0xffffff,.9); sc2.background = new T.Color(0x14213d); c.position.set(0,4.6,10.5); c.lookAt(0,1.5,0);
+    sc2.add(new T.HemisphereLight(0xffffff,0x445577,.95)); dl.position.set(4,8,5); sc2.add(dl,pv); add(pv,cy(3.6,.2,0x27344f),0,.1,0); pv.add(g); p.mk(g)(1.2); pv.rotation.y = ang; r.render(sc2,c); u = r.domElement.toDataURL("image/png"); r.dispose(); } catch(e) {}
+  return SNAPC[key] = u; }
+function slides(p, who, ex){ const L = [{k:"cover",t:p.t,s:p.tag+" · "+(who || p.own || "Centro de Innovación Tecsuria")},{k:"text",h:"¿Qué es?",b:p.d},{k:"text",h:"¿Cómo funciona?",b:p.how||""},{k:"chips",h:"Tecnologías",a:p.tech},{k:"imgs",h:"Modelo 3D",p}];
+  if (ex.length) L.push({k:"list",h:"Puntos clave",a:ex}); L.push({k:"end",h:"¡Gracias!",b:p.ref && p.ref[1] ? p.ref[0]+": "+p.ref[1] : "¿Preguntas?"}); return L; }
+function slHtml(s){ const e = esc;
+  if (s.k==="cover") return '<div class="sl cv"><small>Centro de Innovación Tecsuria</small><h1>'+e(s.t)+'</h1><p>'+e(s.s)+'</p></div>';
+  if (s.k==="end") return '<div class="sl en"><h2>'+e(s.h)+'</h2><p>'+e(s.b)+'</p></div>';
+  if (s.k==="chips") return '<div class="sl"><h2>'+e(s.h)+'</h2><div class="ch">'+s.a.map(x => "<span>"+e(x)+"</span>").join("")+'</div></div>';
+  if (s.k==="list") return '<div class="sl"><h2>'+e(s.h)+'</h2><ul>'+s.a.map(x => "<li>"+e(x)+"</li>").join("")+'</ul></div>';
+  if (s.k==="imgs") return '<div class="sl"><h2>'+e(s.h)+'</h2><div class="im"><img alt="Vista 1 del modelo" src="'+shot(s.p,.5)+'"><img alt="Vista 2 del modelo" src="'+shot(s.p,2.2)+'"></div></div>';
+  return '<div class="sl"><h2>'+e(s.h)+'</h2><p>'+e(s.b)+'</p></div>'; }
+function xfill(){ const sl = $("xp"); if (!sl) return; const v = sl.value; sl.innerHTML = projList().map(o => '<option value="'+esc(o.k)+'">'+esc(o.n)+'</option>').join(""); if (v) sl.value = v; xdraw(); }
+function xdraw(){ const p = getProj($("xp").value); if (!p) return; CURP = p; SLD = slides(p, $("xw").value.trim(), $("xk").value.split("\n").map(x => x.trim()).filter(Boolean)); SLI = Math.max(0,Math.min(SLI,SLD.length-1));
+  $("xsl").innerHTML = slHtml(SLD[SLI]); $("xn").textContent = "Diapositiva "+(SLI+1)+" de "+SLD.length+" · clic en la diapositiva o flechas del teclado para avanzar."; $("xsw").className = "sw"+($("xs").value==="1" ? " dk" : ""); }
+const xgo = d => { SLI = (SLI+d+SLD.length) % SLD.length; xdraw(); };
+async function xdl(){ const p = CURP; if (!p) return; if (!window.PptxGenJS) return msg("xm","No se pudo cargar la librería de PowerPoint.");
+  msg("xm","Generando presentación…"); await new Promise(r => setTimeout(r,30));
+  try { const dk = $("xs").value==="1", bg = dk ? "0E1524" : "F4F6FA", fg = dk ? "E8EDF7" : "14213D", ac = dk ? "7FB0FF" : "1F4078", pp = new PptxGenJS(); pp.layout = "LAYOUT_16x9"; pp.title = p.t;
+    SLD.forEach(s => { const sl = pp.addSlide(), cv = s.k==="cover" || s.k==="end";
+      sl.background = {color:cv ? "1F4078" : bg};
+      if (s.k==="cover") { sl.addText("CENTRO DE INNOVACIÓN TECSURIA",{x:.6,y:.9,w:8.8,h:.4,fontSize:14,bold:true,color:"BFD4FF",charSpacing:3}); sl.addText(s.t,{x:.6,y:1.5,w:8.8,h:1.8,fontSize:38,bold:true,color:"FFFFFF",valign:"top"}); sl.addText(s.s,{x:.6,y:3.5,w:8.8,h:.6,fontSize:20,color:"DCE8FF"}); }
+      else if (s.k==="end") { sl.addText(s.h,{x:.6,y:1.6,w:8.8,h:1.2,fontSize:40,bold:true,color:"FFFFFF"}); sl.addText(s.b,{x:.6,y:3,w:8.8,h:1,fontSize:16,color:"DCE8FF",hyperlink:p.ref && p.ref[1] ? {url:p.ref[1]} : undefined}); }
+      else { sl.addShape(pp.ShapeType.rect,{x:0,y:0,w:.25,h:5.625,fill:{color:"D96A05"},line:{color:"D96A05"}}); sl.addText(s.h,{x:.7,y:.45,w:8.6,h:.8,fontSize:30,bold:true,color:ac});
+        if (s.k==="text") sl.addText(s.b||" ",{x:.7,y:1.5,w:8.6,h:3.5,fontSize:20,color:fg,valign:"top"});
+        else if (s.k==="chips") s.a.forEach((t,i) => sl.addText(t,{x:.7+(i%3)*2.95,y:1.6+Math.floor(i/3)*.95,w:2.75,h:.7,fontSize:16,bold:true,align:"center",color:ac,fill:{color:dk ? "1F2C47" : "E6EDF8"},shape:pp.ShapeType.roundRect,rectRadius:.15}));
+        else if (s.k==="list") sl.addText(s.a.map(t => ({text:t,options:{bullet:true,breakLine:true}})),{x:.7,y:1.5,w:8.6,h:3.5,fontSize:20,color:fg,valign:"top"});
+        else if (s.k==="imgs") [shot(s.p,.5),shot(s.p,2.2)].forEach((u,i) => { if (u) sl.addImage({data:u,x:.7+i*4.4,y:1.6,w:4.2,h:2.36}); }); }
+      sl.addNotes((s.b || s.h || "")+""); });
+    const buf = await pp.write({outputType:"arraybuffer"}), fn = (p.t||"proyecto").replace(/[^\w\-]+/g,"_").slice(0,50)+".pptx"; let dl = null;
+    try { dl = window.claude && await window.claude.use("downloads"); } catch(e) {}
+    if (dl) await dl.save({filename:fn,data:buf}); else await pp.writeFile({fileName:fn});
+    msg("xm","¡Presentación lista!"); } catch(e) { msg("xm", e && e.code==="declined" ? "Descarga cancelada." : "No se pudo crear el PowerPoint."); } }
+function expo(){ stop(); SLI = 0;
+  app.innerHTML = '<h1 class="t">Exposición de proyectos</h1><p class="sub">Elige un proyecto y crea su presentación. Puedes exponerla aquí o descargarla en PowerPoint (.pptx).</p><div class="box"><label>Proyecto</label><select id="xp"></select><div class="bd"><div><label>Presentador o equipo</label><input id="xw" maxlength="80"></div><div><label>Estilo</label><select id="xs"><option value="0">Claro</option><option value="1">Oscuro</option></select></div></div><label>Puntos clave extra (uno por línea, opcional)</label><textarea id="xk" rows="3"></textarea></div>'
+   + '<div class="sw" id="xsw"><div id="xsl"></div></div><div class="bd3" style="margin-top:10px"><button class="btn" id="xpv">◀ Anterior</button><button class="btn" id="xpf">⛶ Presentar</button><button class="btn" id="xnx">Siguiente ▶</button></div><p style="margin-top:12px"><button class="btn" id="xdl">⬇ Descargar PowerPoint (.pptx)</button> <span class="sub" id="xm"></span></p><p class="sub" id="xn"></p>';
+  xfill(); ["xp","xs"].forEach(id => $(id).onchange = () => { if (id==="xp") SLI = 0; xdraw(); }); ["xw","xk"].forEach(id => $(id).oninput = xdraw);
+  $("xpv").onclick = () => xgo(-1); $("xnx").onclick = () => xgo(1); $("xsl").onclick = () => xgo(1); $("xdl").onclick = xdl;
+  $("xpf").onclick = () => { const el = $("xsw"); try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e) {} };
+  document.onkeydown = e => { if (!$("xsl") || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key==="ArrowRight" || e.key===" ") { e.preventDefault(); xgo(1); } else if (e.key==="ArrowLeft") xgo(-1); }; }
+
+// ---------- Portafolio: 6 espacios con link fijo (para las pantallas de Frame) ----------
+let SLOTS = {}, ADMIN = false, AUTH = null, SLOTK = "", LOADED = false;
+const slotKey = n => { const s = SLOTS[n]; return ((s && s.pid) || "")+"|"+(s && s.pid && getProj(s.pid) ? 1 : 0)+"|"+LOADED; };
+function slotRefresh(){ const h = location.hash.slice(1); if (/^espacio-[1-6]$/.test(h) && slotKey(h.slice(8)) !== SLOTK) route(); }
+function slotPage(n){ SLOTK = slotKey(n); const s = SLOTS[n], p = s && s.pid ? getProj(s.pid) : null;
+  if (!p) { stop(); app.innerHTML = '<h1 class="t">Espacio '+n+'</h1><p class="sub">'+(LOADED ? "Este espacio todavía no tiene proyecto." : "Cargando espacio…")+'</p>'; return; }
+  const ok = p.ref && /^https:\/\//.test(p.ref[1]||"");
+  app.innerHTML = '<span class="tag">Espacio '+n+' · Portafolio</span><h1 class="t">'+esc(p.t)+'</h1><p class="sub"><span class="tag">'+esc(p.tag)+'</span> '+(p.own ? "Registrado por "+esc(p.own) : "Proyecto de ejemplo")+'</p>'
+   + '<div id="stage"><div class="hint">Arrastra para girar</div><button class="btn" id="pl">⏸ Pausar</button></div><div class="cols"><div><div class="box"><h3>Qué es</h3><p>'+esc(p.d)+'</p></div><div class="box"><h3>Cómo funciona</h3><p>'+esc(p.how||"")+'</p></div><div class="box"><h3>Tecnologías</h3><div class="chips">'+(p.tech||[]).map(x => "<span>"+esc(x)+"</span>").join("")+'</div></div></div>'
+   + '<div><div class="box"><h3>Ficha del proyecto</h3><p><b>Categoría:</b> '+esc(p.tag)+'<br><b>Autor o equipo:</b> '+esc(p.own||"Centro de Innovación Tecsuria")+'<br><b>Espacio del portafolio:</b> '+n+'</p></div>'+(ok ? '<div class="box"><h3>Referencia</h3><p><a href="'+esc(p.ref[1])+'" target="_blank" rel="noopener">'+esc(p.ref[0])+'</a><br><small>'+esc(p.ref[2]||"")+'</small></p></div>' : "")+'</div></div>';
+  scene(p); }
+function pfAdm(){ const e = $("pfa"); if (!e) return;
+  e.innerHTML = !FB.apiKey ? '<span class="sub">Modo local: puedes colocar y sacar proyectos, pero solo se ven en este navegador. Con Firebase conectado se pedirá clave de administrador.</span>'
+   : ADMIN ? '<span class="sub">🔓 Administrador</span> <button class="btn" id="pfo">Cerrar sesión</button>'
+   : '<details><summary class="btn" style="display:inline-block">🔒 Entrar como administrador</summary><div class="box" style="margin-top:8px"><label>Correo</label><input id="pfe" type="email" autocomplete="username"><label>Clave</label><input id="pfp" type="password" autocomplete="current-password"><p><button class="btn" id="pfi">Entrar</button> <span class="sub" id="pfm"></span></p></div></details>'; }
+function pfDraw(){ const g = $("pfg"); if (!g) return;
+  g.innerHTML = [1,2,3,4,5,6].map(n => { const sl = SLOTS[n], p = sl && sl.pid ? getProj(sl.pid) : null;
+    if (!p) return '<div>'+(ADMIN ? '<button class="slot" data-pk="'+n+'"><span class="n">Espacio '+n+'</span><b>＋ Colocar proyecto</b></button>' : '<div class="slot"><span class="n">Espacio '+n+'</span><span class="sub">Vacío</span></div>')+'</div>';
+    return '<div><a class="slot on" href="#espacio-'+n+'" target="_blank" rel="noopener"><span class="n">Espacio '+n+'</span><span style="font-size:34px">'+(p.em||"📁")+'</span><b>'+esc(p.t)+'</b><span class="tag">'+esc(p.tag)+'</span><span class="go">Abrir portafolio ↗</span></a>'
+     + (ADMIN ? '<p style="margin:6px 0 0"><button class="btn" data-pk="'+n+'">Cambiar</button> <button class="btn red" data-rm="'+n+'">Sacar</button></p>' : "")+'</div>'; }).join(""); }
+async function pfSet(n, k){ try { await DB.collection("slots").doc(String(n)).set({pid:k}); } catch (e) { alert("No se pudo guardar. Entra como administrador."); } }
+function pfPick(n){ const o = document.createElement("div"); o.className = "ov";
+  o.innerHTML = '<div class="pk"><h3>Espacio '+n+': elige un proyecto</h3>'+projList().map(x => '<p><button class="btn" style="width:100%;text-align:left" data-k="'+esc(x.k)+'">'+esc(x.n)+'</button></p>').join("")+'<p><button class="btn red" id="pkc">Cancelar</button></p></div>';
+  document.body.appendChild(o); o.onclick = async e => { if (e.target === o || e.target.id === "pkc") return o.remove(); const b = e.target.closest("[data-k]"); if (!b) return; await pfSet(n, b.dataset.k); o.remove(); }; }
+function portafolio(){ stop();
+  app.innerHTML = '<h1 class="t">Portafolio de proyectos</h1><p class="sub">Seis espacios. Cada uno tiene su propio link fijo para ponerlo en las pantallas de Frame; muestra el proyecto que esté colocado en ese momento.</p><div id="pfa" style="margin-bottom:14px"></div><div class="g6" id="pfg"></div><h2>Links de los espacios (para Frame)</h2><div class="grid">'+[1,2,3,4,5,6].map(n => linkBox("espacio-"+n, "Espacio "+n)).join("")+'</div>';
+  pfAdm(); pfDraw();
+  $("pfg").onclick = e => { const k = e.target.closest("[data-pk]"), r = e.target.closest("[data-rm]"); if (k) pfPick(+k.dataset.pk); else if (r && confirm("¿Sacar el proyecto del espacio "+r.dataset.rm+"?")) pfSet(+r.dataset.rm, ""); };
+  $("pfa").onclick = async e => { const b = e.target.closest("button"); if (!b || !AUTH) return; if (b.id === "pfo") AUTH.signOut(); else if (b.id === "pfi") { try { await AUTH.signInWithEmailAndPassword($("pfe").value.trim(), $("pfp").value); } catch (err) { msg("pfm","Correo o clave incorrectos."); } } }; }
+function route(){
+  const h = location.hash.slice(1), p = P.find(x => x.id === h), f = {proyectos:projs, registrar:reg, prototipado:proto, exposicion:expo, portafolio:portafolio}[h];
+  menu(h); $("nav").style.display = /^espacio-[1-6]$/.test(h) ? "none" : ""; pend = ""; p ? detail(p) : h.slice(0,2) === "p-" ? projPage(h.slice(2)) : /^espacio-[1-6]$/.test(h) ? slotPage(+h.slice(8)) : f ? f() : home(); window.scrollTo(0,0);
+}
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
